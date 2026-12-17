@@ -62,7 +62,7 @@ const FACETS = [
 
 const TYPES = {
   inventor: {
-    name: "Inventor", alias: "Ideator", letter: "I", color: "#F26419", stage: "Ideate",
+    name: "Inventor", letter: "I", color: "#B8860B", stage: "Imagine",
     gap: "exploring unconventional alternatives and fresh possibilities",
     quad: "Expand · Discover",
     blurb: "Lights up at the blank page. Sees options everywhere, questions the default and pushes past the first obvious answer.",
@@ -95,7 +95,7 @@ const TYPES = {
     superpowerWord: "Possibility",
   },
   architect: {
-    name: "Architect", alias: "Developer", letter: "A", color: "#8B3FD9", stage: "Develop",
+    name: "Architect", letter: "A", color: "#C8102E", stage: "Design",
     gap: "testing and refining ideas before committing to them",
     quad: "Expand · Deliver",
     blurb: "Turns rough sparks into solid designs. Tests assumptions, anticipates what could break and refines until it holds.",
@@ -128,8 +128,8 @@ const TYPES = {
     superpowerWord: "Craft",
   },
   auditor: {
-    name: "Auditor", alias: "Clarifier", letter: "Au", color: "#2F5BEA", stage: "Clarify",
-    gap: "clarifying the underlying problem and gathering enough evidence",
+    name: "Auditor", letter: "Au", color: "#4B5FC1", stage: "Investigate",
+    gap: "pinning down the underlying problem and gathering enough evidence",
     quad: "Focus · Discover",
     blurb: "Finds the real question first. Probes for causes, checks the evidence and keeps the team solving the right problem.",
     tagline: "You find the real question before anyone wastes time on the wrong answer.",
@@ -161,7 +161,7 @@ const TYPES = {
     superpowerWord: "Clarity",
   },
   operator: {
-    name: "Operator", alias: "Implementor", letter: "O", color: "#0E9F6E", stage: "Implement",
+    name: "Operator", letter: "O", color: "#12957A", stage: "Launch",
     gap: "turning a decision into timely, concrete action",
     quad: "Focus · Deliver",
     blurb: "Turns decisions into motion. Sets milestones, rallies people and learns fast from what happens in the real world.",

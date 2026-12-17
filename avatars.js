@@ -1,9 +1,10 @@
 /* Mindprint cat avatars: one original cat per mind, drawn as inline SVG. */
 const CAT_STYLE = {
-  inventor:  { fur: "#F7934F", dark: "#D9531A", light: "#FFD9BC", bg: "#FFE9DA" },
-  architect: { fur: "#A77BE8", dark: "#7040C4", light: "#E6D7FB", bg: "#F1E8FD" },
-  auditor:   { fur: "#6E8FF5", dark: "#2F5BEA", light: "#D6E0FF", bg: "#E5ECFF" },
-  operator:  { fur: "#3DBE8E", dark: "#0E8A5E", light: "#CBF2E2", bg: "#DDF7EC" },
+  inventor:  { fur: "#E6AE3E", dark: "#A87708", light: "#FCEBC4", bg: "#FFF4DB" },
+  architect: { fur: "#E34B62", dark: "#A50E2D", light: "#FFDCE2", bg: "#FFEAEE" },
+  auditor:   { fur: "#7C8DDB", dark: "#4B5FC1", light: "#DFE4FA", bg: "#ECEFFC" },
+  operator:  { fur: "#3FB598", dark: "#0F7D66", light: "#CFF0E6", bg: "#E1F6EF" },
+  mascot:    { fur: "#FFFFFF", dark: "#C8102E", light: "#FFE6EA", bg: "#FFFFFF" },
 };
 
 function catAvatar(type, size = 120, opts = {}) {
@@ -68,8 +69,26 @@ function catAvatar(type, size = 120, opts = {}) {
       <path d="M0 -10 h14 M0 6 h14 M-16 18 h30" stroke="#B8B4CC" stroke-width="3" stroke-linecap="round"/></g>`;
   }
 
-  const label = opts.label || `${TYPES[type].name} cat avatar`;
+  if (type === "mascot") {
+    // crimson collar, gold bell, little gold crown
+    props = `<g transform="translate(100 34) rotate(-8)"><path d="M-22 10 L-24 -12 L-11 -1 L0 -16 L11 -1 L24 -12 L22 10 Z" fill="#F2C14E" stroke="#B8860B" stroke-width="2.5" stroke-linejoin="round"/>
+      <circle cx="0" cy="-16" r="3.5" fill="#C8102E"/><circle cx="-24" cy="-12" r="3" fill="#fff"/><circle cx="24" cy="-12" r="3" fill="#fff"/></g>`;
+    front = `<path d="M60 132 Q100 148 140 132" fill="none" stroke="#C8102E" stroke-width="9" stroke-linecap="round"/>
+      <circle cx="100" cy="146" r="9" fill="#F2C14E" stroke="#B8860B" stroke-width="2.5"/><path d="M95 148 h10" stroke="#B8860B" stroke-width="2.5" stroke-linecap="round"/>`;
+    eyes = eyesRound(8);
+  }
+  const label = opts.label || `${type === "mascot" ? "Mindprint" : TYPES[type].name} cat avatar`;
   return `<svg class="cat" width="${size}" height="${size}" viewBox="0 0 200 200" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg">
     <defs><clipPath id="c${id}"><circle cx="100" cy="100" r="98"/></clipPath></defs>${bg}
     <g clip-path="${opts.noBg ? "" : `url(#c${id})`}">${tail}${body}${paws}${ears}${head}${props}${eyes}${nose}${whiskers}${blush}${front}</g></svg>`;
+}
+
+/* Hero card seal: the white mascot cat inside a gold ring. */
+function mascotSeal() {
+  return `<svg viewBox="0 0 200 200" role="img" aria-label="Mindprint cat seal" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="100" cy="100" r="96" fill="none" stroke="#F6DC8E" stroke-width="2.5" stroke-dasharray="3 6"/>
+    <circle cx="100" cy="100" r="84" fill="rgba(255,255,255,.12)" stroke="#F6DC8E" stroke-width="3"/>
+    <svg x="22" y="22" width="156" height="156" viewBox="0 0 200 200">${catAvatar("mascot", 200, { noBg: true }).replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "")}</svg>
+    <path id="arc" d="M30 100 A70 70 0 0 0 170 100" fill="none"/>
+  </svg>`;
 }

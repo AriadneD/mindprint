@@ -7,8 +7,8 @@
 <meta name="description" content="A 36-question quiz that maps how you solve problems: Inventor, Architect, Auditor or Operator. Get a detailed profile for work and life." />
 <meta property="og:title" content="Mindprint — What kind of creative mind are you?" />
 <meta property="og:description" content="Inventor, Architect, Auditor or Operator? Take the 6-minute quiz and get your full creative profile." />
-<meta name="theme-color" content="#4b3fe0" />
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%233b4fe0'/><stop offset='.55' stop-color='%238b3fd9'/><stop offset='1' stop-color='%23f26419'/></linearGradient></defs><rect width='64' height='64' rx='18' fill='url(%23g)'/><circle cx='32' cy='32' r='12' fill='none' stroke='white' stroke-width='5'/><circle cx='32' cy='32' r='3.5' fill='white'/></svg>" />
+<meta name="theme-color" content="#A50E2D" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2212%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M9%2029.5C9%2021%209.6%2015.5%2011%208.5l6.2%205.3a12%2012%200%200%201%205.6%200L29%208.5c1.4%207%202%2012.5%202%2021%200%204-4.6%205.5-11%205.5S9%2033.5%209%2029.5z%22%20fill%3D%22%23C8102E%22/%3E%3Cellipse%20cx%3D%2215.6%22%20cy%3D%2223.6%22%20rx%3D%222%22%20ry%3D%222.7%22%20fill%3D%22%23F2C14E%22/%3E%3Cellipse%20cx%3D%2224.4%22%20cy%3D%2223.6%22%20rx%3D%222%22%20ry%3D%222.7%22%20fill%3D%22%23F2C14E%22/%3E%3Cpath%20d%3D%22M18.6%2027.6h2.8l-1.4%201.7z%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -18,7 +18,7 @@
 <div class="bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span><span class="grain"></span></div>
 
 <header class="topbar">
-  <a class="brand" href="#" data-go="landing"><span class="brand-mark"></span>mindprint</a>
+  <a class="brand" href="#" data-go="landing"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#fff"/><path d="M9 29.5C9 21 9.6 15.5 11 8.5l6.2 5.3a12 12 0 0 1 5.6 0L29 8.5c1.4 7 2 12.5 2 21 0 4-4.6 5.5-11 5.5S9 33.5 9 29.5z" fill="#C8102E"/><ellipse cx="15.6" cy="23.6" rx="2" ry="2.7" fill="#F2C14E"/><ellipse cx="24.4" cy="23.6" rx="2" ry="2.7" fill="#F2C14E"/><path d="M18.6 27.6h2.8l-1.4 1.7z" fill="#fff"/></svg>mindprint</a>
   <nav class="topnav">
     <button class="pill ghost" data-go="types">The four minds</button>
     <button class="pill solid" data-go="quiz">Take the quiz</button>
@@ -36,18 +36,9 @@
         <div class="card3d-tab"></div>
         <div class="card3d-face">
           <div class="card3d-top">CREATIVE ID</div>
-          <div class="card3d-emblem">
-            <svg viewBox="0 0 120 120" aria-hidden="true">
-              <circle cx="60" cy="60" r="54" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-dasharray="3 5"/>
-              <circle cx="60" cy="60" r="42" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="2"/>
-              <path d="M60 22 v76 M22 60 h76" stroke="rgba(255,255,255,.7)" stroke-width="2"/>
-              <circle cx="44" cy="44" r="7" fill="#f26419"/><circle cx="76" cy="44" r="7" fill="#c9a6ff"/>
-              <circle cx="44" cy="76" r="7" fill="#9db4ff"/><circle cx="76" cy="76" r="7" fill="#62e0b3"/>
-              <circle cx="66" cy="52" r="5" fill="#fff"/>
-            </svg>
-          </div>
+          <div class="card3d-emblem" id="emblem"></div>
           <div class="card3d-lines"><span></span><span></span><span class="short"></span></div>
-          <div class="card3d-foot"><span class="brand-mark sm"></span> MINDPRINT</div>
+          <div class="card3d-foot"><svg class="logo sm" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#fff"/><path d="M9 29.5C9 21 9.6 15.5 11 8.5l6.2 5.3a12 12 0 0 1 5.6 0L29 8.5c1.4 7 2 12.5 2 21 0 4-4.6 5.5-11 5.5S9 33.5 9 29.5z" fill="#C8102E"/><ellipse cx="15.6" cy="23.6" rx="2" ry="2.7" fill="#F2C14E"/><ellipse cx="24.4" cy="23.6" rx="2" ry="2.7" fill="#F2C14E"/><path d="M18.6 27.6h2.8l-1.4 1.7z" fill="#fff"/></svg> MINDPRINT</div>
         </div>
       </div>
     </div>

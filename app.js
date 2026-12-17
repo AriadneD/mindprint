@@ -43,7 +43,7 @@ function renderTypeGrid() {
     const t = TYPES[k];
     return `<div class="tcard"><span class="tc-stage">0${i + 1} · ${t.stage}</span>
       <div class="tc-cat">${catAvatar(k, 96)}</div>
-      <h3>${t.name}</h3><div class="tc-alias">the ${t.alias} · ${t.quad}</div><p>${t.blurb}</p></div>`;
+      <h3>${t.name}</h3><div class="tc-alias">${t.quad}</div><p>${t.blurb}</p></div>`;
   }).join("");
 }
 const tilt = $("#tilt");
@@ -154,7 +154,7 @@ document.addEventListener("mousemove", (e) => {
 });
 
 /* ---------------- charts ---------------- */
-const INK = "#16132b", INK2 = "#4a4766", INK3 = "#8a87a3", LINE = "#e7e5f0";
+const INK = "#24141a", INK2 = "#5c4a51", INK3 = "#9b8a90", LINE = "#f0e5e7", ACC = "#9E1B32", GOLD = "#D9A73A";
 const C = (k) => TYPES[k].color;
 const T = (k) => TYPES[k].name;
 
@@ -207,7 +207,7 @@ function chartRadar(r) {
   });
   axes.forEach(([, dx, dy]) => (g += `<line x1="${cx}" y1="${cy}" x2="${cx + dx * R}" y2="${cy + dy * R}" stroke="${LINE}" stroke-width="1.2"/>`));
   const pts = axes.map(([k, dx, dy]) => { const f = Math.max(0.04, (r.s[k] - 9) / 36); return [k, cx + dx * R * f, cy + dy * R * f, dx, dy]; });
-  g += `<polygon points="${pts.map((p) => `${p[1]},${p[2]}`).join(" ")}" fill="#5b3fe0" fill-opacity=".14" stroke="#5b3fe0" stroke-width="2" stroke-linejoin="round"/>`;
+  g += `<polygon points="${pts.map((p) => `${p[1]},${p[2]}`).join(" ")}" fill="${ACC}" fill-opacity=".14" stroke="${ACC}" stroke-width="2" stroke-linejoin="round"/>`;
   pts.forEach(([k, x, y, dx, dy]) => {
     g += `<circle cx="${x}" cy="${y}" r="7" fill="${C(k)}" stroke="#fff" stroke-width="2.5"/><circle cx="${x}" cy="${y}" r="16" fill="transparent" data-tip="<b>${T(k)}</b><br>${r.s[k]} / 45 · avg ${(r.s[k] / 9).toFixed(2)} / 5"/>`;
     const lx = cx + dx * (R + 22), ly = cy + dy * (R + 20);
@@ -260,11 +260,11 @@ function chartSpectrum(r) {
     const side = Math.abs(v) / 36 < 0.06 ? "the middle" : v > 0 ? hi : lo;
     g += `<text x="${x0 - 14}" y="${y + 5}" text-anchor="end" font-size="13.5" font-weight="${v < 0 ? 700 : 500}" style="fill:${v < 0 ? INK : INK3}">${lo}</text>`;
     g += `<text x="${x1 + 14}" y="${y + 5}" font-size="13.5" font-weight="${v > 0 ? 700 : 500}" style="fill:${v > 0 ? INK : INK3}">${hi}</text>`;
-    g += `<rect x="${x0}" y="${y - 5}" width="${x1 - x0}" height="10" rx="5" fill="#efedf7"/>`;
+    g += `<rect x="${x0}" y="${y - 5}" width="${x1 - x0}" height="10" rx="5" fill="#f6eceb"/>`;
     [-0.5, 0.5].forEach((f) => (g += `<line x1="${mid + f * half}" y1="${y - 5}" x2="${mid + f * half}" y2="${y + 5}" stroke="#fff" stroke-width="2"/>`));
     g += `<line x1="${mid}" y1="${y - 11}" x2="${mid}" y2="${y + 11}" stroke="${INK3}" stroke-width="1.5"/>`;
     const bx = Math.min(mid, px), bw = Math.abs(px - mid);
-    if (bw > 1) g += `<rect x="${bx}" y="${y - 5}" width="${bw}" height="10" rx="4" fill="#5b3fe0" opacity=".85"/>`;
+    if (bw > 1) g += `<rect x="${bx}" y="${y - 5}" width="${bw}" height="10" rx="4" fill="${ACC}" opacity=".85"/>`;
     g += `<circle cx="${px}" cy="${y}" r="10" fill="${INK}" stroke="#fff" stroke-width="3" data-tip="<b>${lo} ↔ ${hi}</b><br>${fmt(v)} on a −36 to +36 scale<br>${lean(v)} toward ${side}"/>`;
     g += `<text x="${mid}" y="${y + 32}" text-anchor="middle" font-size="12" style="fill:${INK2}"><tspan font-weight="700" style="fill:${INK}">${lean(v)}${Math.abs(v) / 36 < 0.06 ? "" : " → " + side}</tspan>  ·  ${q}</text>`;
   });
@@ -275,7 +275,7 @@ function chartCycle(r) {
   const W = 560, H = 250, x0 = 50, x1 = W - 40, y0 = 30, y1 = 190;
   const ys = (v) => y1 - ((v - 1) / 4) * (y1 - y0);
   const pts = CYCLE.map((k, i) => [k, x0 + (i * (x1 - x0)) / 3, ys(r.s[k] / 9), r.s[k] / 9]);
-  let g = `<defs><linearGradient id="cyg" x1="0" x2="1"><stop offset="0" stop-color="${C("auditor")}"/><stop offset=".33" stop-color="${C("inventor")}"/><stop offset=".66" stop-color="${C("architect")}"/><stop offset="1" stop-color="${C("operator")}"/></linearGradient><linearGradient id="cya" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b3fe0" stop-opacity=".22"/><stop offset="1" stop-color="#5b3fe0" stop-opacity="0"/></linearGradient></defs>`;
+  let g = `<defs><linearGradient id="cyg" x1="0" x2="1"><stop offset="0" stop-color="${C("auditor")}"/><stop offset=".33" stop-color="${C("inventor")}"/><stop offset=".66" stop-color="${C("architect")}"/><stop offset="1" stop-color="${C("operator")}"/></linearGradient><linearGradient id="cya" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${ACC}" stop-opacity=".22"/><stop offset="1" stop-color="${ACC}" stop-opacity="0"/></linearGradient></defs>`;
   [1, 2, 3, 4, 5].forEach((v) => {
     g += `<line x1="${x0}" y1="${ys(v)}" x2="${x1}" y2="${ys(v)}" stroke="${LINE}" stroke-width="1"/>`;
     g += `<text x="${x0 - 12}" y="${ys(v) + 4}" text-anchor="end" font-size="11" style="fill:${INK3}">${v}</text>`;
@@ -307,7 +307,7 @@ function chartFacets(r) {
   fs.forEach((f, i) => {
     const y = 10 + i * rowH, col = f.owner ? C(f.owner) : INK3;
     g += `<text x="${lx}" y="${y + 14}" text-anchor="end" font-size="13" font-weight="600" style="fill:${INK}">${f.name}</text>`;
-    g += `<rect x="${bx}" y="${y + 4}" width="${bw}" height="14" rx="7" fill="#f1eff8"/>`;
+    g += `<rect x="${bx}" y="${y + 4}" width="${bw}" height="14" rx="7" fill="#f6eceb"/>`;
     g += `<rect x="${bx}" y="${y + 4}" width="${Math.max(6, (f.v / 100) * bw)}" height="14" rx="7" fill="${col}"/>`;
     g += `<text x="${bx + bw + 12}" y="${y + 15.5}" font-size="13" font-weight="700" style="fill:${INK}">${f.v}</text>`;
     g += `<rect x="0" y="${y}" width="${W}" height="${rowH - 4}" fill="transparent" data-tip="<b>${f.name}: ${f.v}/100</b><br>${esc(f.d)}"/>`;
@@ -425,7 +425,7 @@ function showResults(a, shared = false) {
   $("#rTitle").textContent = t.name;
   $("#rAvatar").innerHTML = catAvatar(p, 150);
   $("#rSub").innerHTML = `<span class="code">${t.name.toUpperCase()}-${r.sub.code}</span> ${esc(r.sub.name)}`;
-  $("#rAlias").textContent = `the ${t.alias} · ${BLENDS[`${p}-${r.rank[1]}`][0]}`;
+  $("#rAlias").textContent = `${BLENDS[`${p}-${r.rank[1]}`][0]} · ${t.quad}`;
   $("#rTagline").textContent = t.tagline;
   $("#rChips").innerHTML = [`${SUBTYPE_AXES.tempo[r.sub.code[0]].name} · ${SUBTYPE_AXES.range[r.sub.code[1]].name}`, r.pattern, `${t.stage} stage`, `${lean(r.x)} → ${r.x >= 0 ? "Deliver" : "Discover"}`, `${lean(r.y)} → ${r.y >= 0 ? "Expand" : "Focus"}`, `Order: ${r.rank.map(T).join(" · ")}`].map((c) => `<span class="chip">${esc(c)}</span>`).join("");
   $("#chQuad").innerHTML = chartQuad(r);
@@ -457,17 +457,21 @@ async function buildCard(r) {
   const D = '"Bricolage Grotesque", sans-serif', B = '"Poppins", sans-serif';
   // background mesh
   const lg = ctx.createLinearGradient(0, 0, W, H);
-  lg.addColorStop(0, "#2f48e0"); lg.addColorStop(0.45, "#7440e2"); lg.addColorStop(0.75, "#e2557a"); lg.addColorStop(1, "#f26a1f");
+  lg.addColorStop(0, "#4a0513"); lg.addColorStop(0.4, "#9e0f2b"); lg.addColorStop(0.72, "#d1243f"); lg.addColorStop(1, "#e9a83c");
   ctx.fillStyle = lg; ctx.fillRect(0, 0, W, H);
-  [[150, 160, 520, "rgba(42,92,255,.75)"], [980, 220, 460, "rgba(255,122,26,.7)"], [560, 1250, 600, "rgba(166,77,255,.6)"], [140, 900, 380, t.color + "aa"]].forEach(([x, y, rad, c]) => {
+  [[150, 160, 520, "rgba(138,10,36,.8)"], [980, 220, 460, "rgba(242,181,60,.55)"], [560, 1250, 600, "rgba(227,48,77,.6)"], [140, 900, 380, t.color + "88"]].forEach(([x, y, rad, c]) => {
     const g = ctx.createRadialGradient(x, y, 0, x, y, rad); g.addColorStop(0, c); g.addColorStop(1, "rgba(0,0,0,0)"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   });
+  ctx.strokeStyle = "rgba(246,220,142,.6)"; ctx.lineWidth = 3; rr(ctx, 24, 24, W - 48, H - 48, 36); ctx.stroke();
   ctx.fillStyle = "#fff";
   // brand
-  rr(ctx, 72, 66, 40, 40, 13); ctx.fill();
-  ctx.strokeStyle = "#5b3fe0"; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(92, 86, 10, 0, Math.PI * 2); ctx.stroke();
+  try {
+    const lg2 = new Image();
+    lg2.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(document.querySelector(".brand .logo").outerHTML.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" '));
+    await lg2.decode(); ctx.drawImage(lg2, 70, 64, 44, 44);
+  } catch {}
   ctx.fillStyle = "#fff"; ctx.font = `800 34px ${D}`; ctx.fillText("mindprint", 126, 98);
-  ctx.font = `600 22px ${B}`; ctx.textAlign = "right"; ctx.globalAlpha = 0.85; ctx.fillText("MY CREATIVE PROFILE", W - 72, 96); ctx.globalAlpha = 1; ctx.textAlign = "left";
+  ctx.font = `600 22px ${B}`; ctx.textAlign = "right"; ctx.fillStyle = "#F6DC8E"; ctx.fillText("MY CREATIVE PROFILE", W - 72, 96); ctx.fillStyle = "#fff"; ctx.textAlign = "left";
   // cat avatar
   try {
     const img = new Image();
@@ -477,7 +481,7 @@ async function buildCard(r) {
     ctx.drawImage(img, W - 56 - 220, 150, 220, 220); ctx.restore();
   } catch {}
   // title
-  ctx.font = `500 30px ${B}`; ctx.globalAlpha = 0.9; ctx.fillText("My mindprint is", 72, 210); ctx.globalAlpha = 1;
+  ctx.font = `500 30px ${B}`; ctx.fillStyle = "#F6DC8E"; ctx.fillText("My mindprint is", 72, 210); ctx.fillStyle = "#fff";
   let fs = 220; ctx.font = `800 ${fs}px ${D}`;
   while (ctx.measureText(t.name).width > W - 144 - 210) { fs -= 8; ctx.font = `800 ${fs}px ${D}`; }
   ctx.fillText(t.name, 64, 210 + fs * 0.86);
@@ -494,12 +498,12 @@ async function buildCard(r) {
     const w = ctx.measureText(c).width + 44;
     if (chx + w > W - 72) { chx = 72; y += 64; }
     ctx.fillStyle = "rgba(255,255,255,.18)"; rr(ctx, chx, y, w, 50, 25); ctx.fill();
-    ctx.strokeStyle = "rgba(255,255,255,.4)"; ctx.lineWidth = 2; ctx.stroke();
+    ctx.strokeStyle = "rgba(246,220,142,.7)"; ctx.lineWidth = 2; ctx.stroke();
     ctx.fillStyle = "#fff"; ctx.fillText(c, chx + 22, y + 34); chx += w + 12;
   });
   // white panel
   const py = 760, ph = 500;
-  ctx.fillStyle = "#fff"; ctx.shadowColor = "rgba(20,0,80,.3)"; ctx.shadowBlur = 50; ctx.shadowOffsetY = 20;
+  ctx.fillStyle = "#fff"; ctx.shadowColor = "rgba(60,0,12,.35)"; ctx.shadowBlur = 50; ctx.shadowOffsetY = 20;
   rr(ctx, 56, py, W - 112, ph, 44); ctx.fill(); ctx.shadowColor = "transparent";
   // mini compass
   const S = 330, ox = 96, oy = py + 52, cx = ox + S / 2, cy = oy + S / 2;
@@ -519,7 +523,7 @@ async function buildCard(r) {
   r.rank.forEach((k) => {
     ctx.fillStyle = INK; ctx.font = `600 22px ${B}`; ctx.fillText(TYPES[k].name, bx, by + 22);
     ctx.textAlign = "right"; ctx.fillText(`${r.s[k]}/45`, bx + bw, by + 22); ctx.textAlign = "left";
-    ctx.fillStyle = "#f1eff8"; rr(ctx, bx, by + 34, bw, 16, 8); ctx.fill();
+    ctx.fillStyle = "#f6eceb"; rr(ctx, bx, by + 34, bw, 16, 8); ctx.fill();
     ctx.fillStyle = TYPES[k].color; rr(ctx, bx, by + 34, Math.max(16, ((r.s[k] - 9) / 36) * bw), 16, 8); ctx.fill();
     by += 70;
   });
@@ -529,9 +533,9 @@ async function buildCard(r) {
   specs.forEach(([lo, hi, v], i) => {
     const sx = 96 + i * (sw + 26);
     ctx.fillStyle = INK2; ctx.font = `500 16px ${B}`; ctx.fillText(lo, sx, sy - 14); ctx.textAlign = "right"; ctx.fillText(hi, sx + sw, sy - 14); ctx.textAlign = "left";
-    ctx.fillStyle = "#efedf7"; rr(ctx, sx, sy, sw, 12, 6); ctx.fill();
+    ctx.fillStyle = "#f6eceb"; rr(ctx, sx, sy, sw, 12, 6); ctx.fill();
     const mid = sx + sw / 2, dx = mid + (v / 36) * (sw / 2);
-    ctx.fillStyle = "#5b3fe0"; rr(ctx, Math.min(mid, dx), sy, Math.max(2, Math.abs(dx - mid)), 12, 5); ctx.fill();
+    ctx.fillStyle = ACC; rr(ctx, Math.min(mid, dx), sy, Math.max(2, Math.abs(dx - mid)), 12, 5); ctx.fill();
     ctx.fillStyle = INK; ctx.strokeStyle = "#fff"; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(dx, sy + 6, 11, 0, 7); ctx.fill(); ctx.stroke();
   });
   // footer
@@ -596,6 +600,7 @@ const bar = $(".topbar");
 const onScroll = () => bar.classList.toggle("scrolled", scrollY > 40);
 window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
 renderTypeGrid();
+$("#emblem").innerHTML = mascotSeal();
 const param = new URLSearchParams(location.search).get("r");
 if (param && /^[1-5]{36}$/.test(param)) {
   const a = param.split("").map(Number);
