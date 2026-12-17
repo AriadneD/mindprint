@@ -15,13 +15,13 @@ function catAvatar(type, size = 120, opts = {}) {
 
   // shared body
   const tail = `<path d="M146 176 C186 172 190 132 168 118" fill="none" stroke="${c.fur}" stroke-width="15" stroke-linecap="round"/>`;
-  const body = `<ellipse cx="100" cy="166" rx="52" ry="38" fill="${c.fur}"/><ellipse cx="100" cy="172" rx="28" ry="24" fill="${c.light}"/>`;
+  let body = `<ellipse cx="100" cy="166" rx="52" ry="38" fill="${c.fur}"/><ellipse cx="100" cy="172" rx="28" ry="24" fill="${c.light}"/>`;
   const ears = `<path d="M54 74 L60 26 L94 54 Z" fill="${c.fur}" stroke="${c.fur}" stroke-width="6" stroke-linejoin="round"/>
     <path d="M146 74 L140 26 L106 54 Z" fill="${c.fur}" stroke="${c.fur}" stroke-width="6" stroke-linejoin="round"/>
     <path d="M64 60 L66 38 L82 52 Z" fill="#FFB8C8"/><path d="M136 60 L134 38 L118 52 Z" fill="#FFB8C8"/>`;
   const head = `<ellipse cx="100" cy="92" rx="54" ry="46" fill="${c.fur}"/><ellipse cx="100" cy="108" rx="26" ry="18" fill="${c.light}"/>`;
-  const nose = `<path d="M95 101 h10 l-5 6 z" fill="#FF8FA8" stroke="#FF8FA8" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M100 107 q-5 7 -12 3 M100 107 q5 7 12 3" fill="none" stroke="${ink}" stroke-width="2.6" stroke-linecap="round"/>`;
+  const nose = `<path d="M95 101 h10 l-5 6 z" fill="#FF8FA8" stroke="#FF8FA8" stroke-width="2" stroke-linejoin="round"/>`;
+  let mouth = `<path d="M100 107 q-5 7 -12 3 M100 107 q5 7 12 3" fill="none" stroke="${ink}" stroke-width="2.6" stroke-linecap="round"/>`;
   const whiskers = `<g stroke="${ink}" stroke-width="2" stroke-linecap="round" opacity=".55">
     <path d="M70 104 L44 99 M70 110 L45 113 M130 104 L156 99 M130 110 L155 113"/></g>`;
   const blush = `<ellipse cx="70" cy="114" rx="8" ry="5" fill="#FF8FA8" opacity=".5"/><ellipse cx="130" cy="114" rx="8" ry="5" fill="#FF8FA8" opacity=".5"/>`;
@@ -39,7 +39,13 @@ function catAvatar(type, size = 120, opts = {}) {
         <path d="M-4 6 l4 -6 l4 6" fill="none" stroke="${ink}" stroke-width="2" stroke-linecap="round"/>
         <rect x="-7" y="16" width="14" height="9" rx="3" fill="#B8B4CC" stroke="${ink}" stroke-width="2.5"/></g>`;
     eyes = eyesRound(9) + `<circle cx="77" cy="94" r="1.8" fill="#fff"/><circle cx="117" cy="94" r="1.8" fill="#fff"/>`;
-    front = `<g transform="translate(132 158) rotate(25)"><rect x="-4" y="-26" width="8" height="34" rx="3" fill="#8A5A3B"/><path d="M-6 -26 h12 l-2 -14 q-4 -6 -8 0 z" fill="${c.dark}"/></g>`;
+    // black turtleneck: body, sleeves and a rolled collar up to the chin
+    body = `<path d="M48 200 Q46 140 100 132 Q154 140 152 200 Z" fill="#17171B"/>
+`;
+    front = `<rect x="68" y="128" width="64" height="16" rx="8" fill="#232329" stroke="#0B0B0E" stroke-width="2"/>
+      <path d="M72 136 h56" stroke="#34343C" stroke-width="2" stroke-linecap="round"/>
+      <path d="M62 186 q6 -16 14 -24 M138 186 q-6 -16 -14 -24" stroke="#2A2A31" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+    mouth = `<path d="M100 107 q-5 6 -11 3 M100 107 q5 8 14 1" fill="none" stroke="${ink}" stroke-width="2.6" stroke-linecap="round"/>`;
   } else if (type === "architect") {
     // hard hat, pencil behind ear, blueprint roll
     props = `<path d="M50 66 Q52 26 100 24 Q148 26 150 66 Z" fill="#FFC233" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/>
@@ -47,15 +53,45 @@ function catAvatar(type, size = 120, opts = {}) {
       <path d="M100 26 v36" stroke="${ink}" stroke-width="2.5" opacity=".35"/>
       <g transform="translate(152 70) rotate(-35)"><rect x="-3" y="0" width="6" height="30" fill="#FFD84D" stroke="${ink}" stroke-width="2"/><path d="M-3 30 l3 7 l3 -7" fill="#F2C9A0" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/></g>`;
     eyes = `<path d="M71 90 q9 -9 18 0" fill="none" stroke="${ink}" stroke-width="4.5" stroke-linecap="round"/><path d="M111 90 q9 -9 18 0" fill="none" stroke="${ink}" stroke-width="4.5" stroke-linecap="round"/>`;
-    front = `<g transform="translate(100 150) rotate(-8)"><rect x="-46" y="-9" width="92" height="18" rx="9" fill="#5B8DEF" stroke="${ink}" stroke-width="2.5"/>
-      <ellipse cx="46" cy="0" rx="5" ry="9" fill="#C9DAFF" stroke="${ink}" stroke-width="2.5"/><path d="M-30 -3 h40 M-30 3 h26" stroke="#fff" stroke-width="2" opacity=".8"/></g>`;
+    const bp = "#1F5FC4", bl = "rgba(255,255,255,.9)";
+    front = `<g transform="translate(100 162) rotate(-5)">
+      <rect x="-52" y="-32" width="104" height="62" rx="3" fill="${bp}" stroke="${ink}" stroke-width="2.5"/>
+      <g stroke="rgba(255,255,255,.18)" stroke-width="1"><path d="M-52 -20 h104 M-52 -8 h104 M-52 4 h104 M-52 16 h104 M-40 -32 v62 M-28 -32 v62 M-16 -32 v62 M-4 -32 v62 M8 -32 v62 M20 -32 v62 M32 -32 v62 M44 -32 v62"/></g>
+      <path d="M-46 20 h40 M-46 20 v-46" stroke="${bl}" stroke-width="1.6"/>
+      <rect x="-42" y="6" width="6" height="14" fill="#F2C14E"/><rect x="-32" y="-4" width="6" height="24" fill="${bl}"/><rect x="-22" y="-12" width="6" height="32" fill="#F2C14E"/>
+      <path d="M-44 4 L-34 -6 L-24 -2 L-10 -22" fill="none" stroke="#9FE3FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <g font-family="Poppins, sans-serif" font-size="7" font-weight="700" fill="${bp}" text-anchor="middle">
+        <circle cx="8" cy="-21" r="5" fill="${bl}"/><text x="8" y="-18.5">1</text>
+        <circle cx="8" cy="-5" r="5" fill="${bl}"/><text x="8" y="-2.5">2</text>
+        <circle cx="8" cy="11" r="5" fill="#F2C14E"/><text x="8" y="13.5">3</text></g>
+      <path d="M8 -16 v6 M8 0 v6" stroke="${bl}" stroke-width="1.4" stroke-dasharray="2 2"/>
+      <path d="M17 -21 h28 M17 -5 h22 M17 11 h26" stroke="${bl}" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M17 24 h8 v-4 h8 v-4 h8 v-4" fill="none" stroke="#F2C14E" stroke-width="1.8"/>
+      <rect x="-60" y="-34" width="10" height="66" rx="5" fill="#174EA6" stroke="${ink}" stroke-width="2.5"/>
+      <rect x="50" y="-34" width="10" height="66" rx="5" fill="#174EA6" stroke="${ink}" stroke-width="2.5"/>
+      <ellipse cx="-55" cy="34" rx="8" ry="6" fill="${c.fur}" stroke="${ink}" stroke-width="2"/><ellipse cx="55" cy="34" rx="8" ry="6" fill="${c.fur}" stroke="${ink}" stroke-width="2"/></g>`;
   } else if (type === "auditor") {
-    // round glasses, magnifying glass
-    eyes = eyesRound(6) + `<g fill="none" stroke="${ink}" stroke-width="3.5"><circle cx="80" cy="90" r="15"/><circle cx="120" cy="90" r="15"/><path d="M95 89 q5 -4 10 0"/></g>
-      <g fill="#fff" opacity=".35"><circle cx="80" cy="90" r="13"/><circle cx="120" cy="90" r="13"/></g>`;
+    // narrowed, skeptical eyes behind round glasses; one brow furrowed, one raised; clipboard with findings
+    const lid = (cx) => `<path d="M${cx - 9} ${86} Q${cx} ${80} ${cx + 9} ${86} L${cx + 9} ${78} L${cx - 9} ${78} Z" fill="${c.fur}"/>`;
+    eyes = `<ellipse cx="80" cy="91" rx="6.5" ry="7" fill="${ink}"/><ellipse cx="120" cy="91" rx="6.5" ry="7" fill="${ink}"/>
+      <circle cx="82" cy="89" r="2.2" fill="#fff"/><circle cx="122" cy="89" r="2.2" fill="#fff"/>
+      ${lid(80)}${lid(120)}
+      <path d="M71 86 Q80 83 89 86 M111 86 Q120 83 129 86" stroke="${ink}" stroke-width="2" fill="none" opacity=".7"/>
+      <g fill="#fff" opacity=".3"><circle cx="80" cy="90" r="13"/><circle cx="120" cy="90" r="13"/></g>
+      <g fill="none" stroke="${ink}" stroke-width="3.5"><circle cx="80" cy="90" r="15"/><circle cx="120" cy="90" r="15"/><path d="M95 89 q5 -4 10 0"/></g>
+      <path d="M64 66 L92 74" stroke="${ink}" stroke-width="5" stroke-linecap="round"/>
+      <path d="M108 70 Q122 60 136 64" stroke="${ink}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+    mouth = `<path d="M90 113 q5 -2 10 -1 q6 1 11 -2" fill="none" stroke="${ink}" stroke-width="2.6" stroke-linecap="round"/>`;
     props = `<path d="M92 50 q8 -6 16 0" stroke="${c.dark}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
-    front = `<g transform="translate(134 138) rotate(-30) scale(.92)"><rect x="-5" y="14" width="10" height="30" rx="4" fill="#8A5A3B" stroke="${ink}" stroke-width="2.5"/>
-      <circle cx="0" cy="0" r="18" fill="#DDF3FF" fill-opacity=".85" stroke="${ink}" stroke-width="4"/><path d="M-8 -6 q4 -6 10 -6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g>`;
+    front = `<g transform="translate(100 166) rotate(4)">
+      <rect x="-30" y="-32" width="60" height="64" rx="6" fill="#B07A45" stroke="${ink}" stroke-width="2.5"/>
+      <rect x="-25" y="-26" width="50" height="54" rx="2" fill="#fff"/>
+      <rect x="-12" y="-37" width="24" height="11" rx="3" fill="#C9CED8" stroke="${ink}" stroke-width="2.5"/>
+      <path d="M-19 -14 h22 M-19 -6 h30 M-19 2 h16" stroke="#B8C0D0" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M-19 20 L-10 12 L-2 16 L8 6 L18 9" fill="none" stroke="${c.dark}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="17" cy="-12" r="7" fill="none" stroke="#E0533D" stroke-width="2"/>
+      <text x="17" y="-8.5" font-family="Poppins, sans-serif" font-size="10" font-weight="700" fill="#E0533D" text-anchor="middle">?</text>
+      <ellipse cx="-30" cy="22" rx="8" ry="6" fill="${c.fur}" stroke="${ink}" stroke-width="2"/><ellipse cx="30" cy="22" rx="8" ry="6" fill="${c.fur}" stroke="${ink}" stroke-width="2"/></g>`;
   } else if (type === "operator") {
     // special-forces operator: tactical helmet with flipped-up NVGs, face paint, comms, plate carrier
     const gear = "#3A4536", gearD = "#252D23", coy = "#B39A6B";
@@ -94,7 +130,7 @@ function catAvatar(type, size = 120, opts = {}) {
   const label = opts.label || `${type === "mascot" ? "Mindprint" : TYPES[type].name} cat avatar`;
   return `<svg class="cat" width="${size}" height="${size}" viewBox="0 0 200 200" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg">
     <defs><clipPath id="c${id}"><circle cx="100" cy="100" r="98"/></clipPath></defs>${bg}
-    <g clip-path="${opts.noBg ? "" : `url(#c${id})`}">${tail}${body}${paws}${ears}${head}${props}${eyes}${nose}${whiskers}${blush}${front}</g></svg>`;
+    <g clip-path="${opts.noBg ? "" : `url(#c${id})`}">${tail}${body}${paws}${ears}${head}${props}${eyes}${nose}${mouth}${whiskers}${blush}${front}</g></svg>`;
 }
 
 /* Hero card seal: the white mascot cat inside a gold ring. */
