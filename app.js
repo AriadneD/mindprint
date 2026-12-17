@@ -410,6 +410,7 @@ function mark(key, rc) { const m = getJSON(key); m[rc] = 1; try { localStorage.s
 async function trackAndOffer(r) {
   const rc = r.a.join(""), st = await siteStatus();
   if (!st.ok || !st.body.research) return;
+  offerRating(r);
   if (!seen(TRACK_KEY, rc)) { mark(TRACK_KEY, rc); api("/api/track", { method: "POST", body: JSON.stringify({ r: rc }) }); }
   const box = $("#research");
   if (!box) return;
@@ -431,6 +432,52 @@ async function trackAndOffer(r) {
     const res = await api("/api/contribute", { method: "POST", body: JSON.stringify({ r: rc, consent: true, demo: { lang: (window.currentLang ? currentLang() : "en") } }) });
     if (res.ok) { mark(SHARED_KEY, rc); box.innerHTML = `<div class="research done"><b>Thank you!</b> Your anonymous answers are now part of our research.</div>`; }
     else { btn.disabled = false; btn.textContent = "Share my anonymous answers"; toast(res.body.error || "Couldn't share right now."); }
+  });
+}
+
+/* ---------------- accuracy rating ---------------- */
+const RATED_KEY = "mindprint.rated.v1";
+const SECTIONS = [["summary", "Summary"], ["subtype", "Subtype"], ["superpowers", "Superpowers"], ["blindspots", "Blind spots"], ["work", "Work style"], ["careers", "Careers"], ["collaborators", "Collaborators"], ["life", "Life & relationships"], ["growth", "Growth"]];
+const STAR_WORDS = ["", "Not like me at all", "A little like me", "Somewhat like me", "Mostly like me", "Spot on"];
+function offerRating(r) {
+  const rc = r.a.join(""), box = $("#rating");
+  if (!box) return;
+  if (seen(RATED_KEY, rc)) { box.innerHTML = `<div class="research done"><b>Thanks for rating your result!</b> Your feedback helps us make Mindprint more accurate.</div>`; return; }
+  const chips = (k) => `<div class="chips-pick" data-rk="${k}">${SECTIONS.map(([v, lab]) => `<button type="button" class="pick" data-v="${v}" aria-pressed="false">${lab}</button>`).join("")}</div>`;
+  box.innerHTML = `
+  <div class="rate">
+    <h4>How accurate was your result?</h4>
+    <p class="rate-sub">Anonymous, and takes 10 seconds. It helps us check whether Mindprint really describes people.</p>
+    <div class="stars" role="radiogroup" aria-label="Accuracy rating">${[1, 2, 3, 4, 5].map((n) => `<button type="button" class="star" data-n="${n}" role="radio" aria-checked="false" aria-label="${n} star${n > 1 ? "s" : ""}: ${STAR_WORDS[n]}">★</button>`).join("")}<span class="star-word" id="starWord"></span></div>
+    <div class="rate-more" id="rateMore" hidden>
+      <p class="rate-q">Which part felt <b>most</b> like you? <span>(optional)</span></p>${chips("most")}
+      <p class="rate-q">Which part felt <b>least</b> like you? <span>(optional)</span></p>${chips("least")}
+      <p class="rate-q">Anything else? <span>(optional, please don't include names or contact details)</span></p>
+      <textarea id="rateComment" maxlength="280" rows="2" placeholder="What felt right or off?"></textarea>
+      <button class="pill brand" id="rateSend" type="button">Send feedback</button>
+    </div>
+  </div>`;
+  const pick = { stars: 0 };
+  box.querySelectorAll(".star").forEach((b) => {
+    b.addEventListener("click", () => {
+      pick.stars = +b.dataset.n;
+      box.querySelectorAll(".star").forEach((x) => { const on = +x.dataset.n <= pick.stars; x.classList.toggle("on", on); x.setAttribute("aria-checked", String(+x.dataset.n === pick.stars)); });
+      $("#starWord").textContent = STAR_WORDS[pick.stars];
+      $("#rateMore").hidden = false;
+    });
+  });
+  box.querySelectorAll(".chips-pick").forEach((c) => c.addEventListener("click", (e) => {
+    const b = e.target.closest(".pick"); if (!b) return;
+    const k = c.dataset.rk, on = pick[k] !== b.dataset.v;
+    pick[k] = on ? b.dataset.v : undefined;
+    c.querySelectorAll(".pick").forEach((x) => x.setAttribute("aria-pressed", String(on && x === b)));
+  }));
+  $("#rateSend").addEventListener("click", async (e) => {
+    const btn = e.currentTarget; btn.disabled = true; btn.textContent = "Sending…";
+    const body = { r: rc, stars: pick.stars, most: pick.most, least: pick.least, comment: $("#rateComment").value, lang: window.currentLang ? currentLang() : "en" };
+    const res = await api("/api/feedback", { method: "POST", body: JSON.stringify(body) });
+    if (res.ok) { mark(RATED_KEY, rc); box.innerHTML = `<div class="research done"><b>Thank you!</b> Your feedback helps us make Mindprint more accurate.</div>`; }
+    else { btn.disabled = false; btn.textContent = "Send feedback"; toast(res.body.error || "Couldn't send right now."); }
   });
 }
 
@@ -504,6 +551,7 @@ function renderProfile(r) {
     <div class="p-card w2"><h4>${ic(p, r.sub.code[0])}${SUBTYPE_AXES.tempo[r.sub.code[0]].name} tempo</h4><p>${esc(SUBTYPE_AXES.tempo[r.sub.code[0]].d)}</p><h4 style="margin-top:18px">${ic(p, r.sub.code[1])}${SUBTYPE_AXES.range[r.sub.code[1]].name} range</h4><p>${esc(SUBTYPE_AXES.range[r.sub.code[1]].d)}</p></div>
   </div>
   <div id="premium"></div>
+  <div id="rating"></div>
   <div id="research"></div>`;
 }
 

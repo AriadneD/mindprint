@@ -389,3 +389,19 @@ article.card.locked .chart{filter:blur(7px) saturate(.6);opacity:.55;pointer-eve
 iframe.skiptranslate,.goog-te-banner-frame,#goog-gt-tt,.goog-te-balloon-frame,.VIpgJd-ZVi9od-ORHb-OEVmcd,.VIpgJd-ZVi9od-aZ2wEe-wOHMyf{display:none!important}
 body{top:0!important}
 font[style]{background:none!important;box-shadow:none!important}
+
+/* ---------- accuracy rating ---------- */
+.rate{margin-top:36px;background:#fff;color:#131C2E;border-radius:var(--r);padding:28px;border-top:3px solid var(--gold);text-align:center}
+.rate h4{font-family:var(--display);font-weight:800;font-size:clamp(22px,2.6vw,28px);letter-spacing:-.02em}
+.rate-sub{font-size:14.5px;color:#5B6680;margin:6px 0 14px}
+.stars{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap}
+.star{font-size:38px;line-height:1;background:none;border:0;color:#D5DBE7;cursor:pointer;padding:2px;transition:transform .12s,color .12s}
+.star:hover{transform:scale(1.12);color:#F2C14E}
+.star.on{color:#E3A400}
+.star-word{flex-basis:100%;font-weight:600;font-size:14px;color:#7A5A0C;min-height:1.3em;margin-top:4px}
+.rate-more{text-align:left;max-width:640px;margin:18px auto 0}
+.rate-q{font-size:14px;font-weight:600;margin:16px 0 8px;color:#131C2E}
+.rate-q span{font-weight:400;color:#5B6680}
+#rateComment{width:100%;font:inherit;font-size:14.5px;padding:12px 14px;border:1.5px solid #D5DBE7;border-radius:14px;resize:vertical;margin-bottom:14px}
+#rateComment:focus{outline:none;border-color:#1E4FA3}
+.rate .pill:disabled{opacity:.5}
