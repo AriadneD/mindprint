@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Admin · Mindprint</title>
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#14326B" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2212%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M8.5%2029C8.5%2020.5%209.2%2014.5%2010.6%207.5l6.4%205.4a12.5%2012.5%200%200%201%206%200l6.4-5.4c1.4%207%202.1%2013%202.1%2021.5%200%204.2-4.8%205.8-11.5%205.8S8.5%2033.2%208.5%2029z%22%20fill%3D%22%231E4FA3%22/%3E%3Cg%20fill%3D%22%23F2C14E%22%3E%3Cellipse%20cx%3D%2214.4%22%20cy%3D%2220.6%22%20rx%3D%221.8%22%20ry%3D%222.2%22%20transform%3D%22rotate%28-20%2014.4%2020.6%29%22/%3E%3Cellipse%20cx%3D%2218%22%20cy%3D%2217.6%22%20rx%3D%221.8%22%20ry%3D%222.3%22/%3E%3Cellipse%20cx%3D%2222%22%20cy%3D%2217.6%22%20rx%3D%221.8%22%20ry%3D%222.3%22/%3E%3Cellipse%20cx%3D%2225.6%22%20cy%3D%2220.6%22%20rx%3D%221.8%22%20ry%3D%222.2%22%20transform%3D%22rotate%2820%2025.6%2020.6%29%22/%3E%3Cpath%20d%3D%22M14.3%2027.4c-1.5-3.3%201-6.1%203.6-5.4.8-1%203.4-1%204.2%200%202.6-.7%205.1%202.1%203.6%205.4-1%202.3-3.4%203.3-5.7%203.3s-4.7-1-5.7-3.3z%22/%3E%3C/g%3E%3Cpath%20d%3D%22M20%2022.2v8.3M16.6%2024.6q1.6%201.1%200%202.6M23.4%2024.6q-1.6%201.1%200%202.6M18%2028.6q1-.8%202%200M20%2028.6q1-.8%202%200%22%20fill%3D%22none%22%20stroke%3D%22%231E4FA3%22%20stroke-width%3D%22.9%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body class="legal-body">
+<div class="bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span><span class="grain"></span></div>
+<header class="topbar scrolled">
+  <a class="brand" href="/"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#fff"/><path d="M8.5 29C8.5 20.5 9.2 14.5 10.6 7.5l6.4 5.4a12.5 12.5 0 0 1 6 0l6.4-5.4c1.4 7 2.1 13 2.1 21.5 0 4.2-4.8 5.8-11.5 5.8S8.5 33.2 8.5 29z" fill="#1E4FA3"/><g fill="#F2C14E"><ellipse cx="14.4" cy="20.6" rx="1.8" ry="2.2" transform="rotate(-20 14.4 20.6)"/><ellipse cx="18" cy="17.6" rx="1.8" ry="2.3"/><ellipse cx="22" cy="17.6" rx="1.8" ry="2.3"/><ellipse cx="25.6" cy="20.6" rx="1.8" ry="2.2" transform="rotate(20 25.6 20.6)"/><path d="M14.3 27.4c-1.5-3.3 1-6.1 3.6-5.4.8-1 3.4-1 4.2 0 2.6-.7 5.1 2.1 3.6 5.4-1 2.3-3.4 3.3-5.7 3.3s-4.7-1-5.7-3.3z"/></g><path d="M20 22.2v8.3M16.6 24.6q1.6 1.1 0 2.6M23.4 24.6q-1.6 1.1 0 2.6M18 28.6q1-.8 2 0M20 28.6q1-.8 2 0" fill="none" stroke="#1E4FA3" stroke-width=".9" stroke-linecap="round"/></svg>mindprint</a>
+  <nav class="topnav"><button class="pill" id="signOut" hidden>Sign out</button></nav>
+</header>
+<main class="legal admin">
+  <section class="legal-card" id="login">
+    <p class="legal-kicker">Admin</p>
+    <h1>Sign in</h1>
+    <p class="legal-date">For the Mindprint team only.</p>
+    <form id="loginForm" class="adm-form">
+      <input type="password" id="pw" placeholder="Admin password" autocomplete="current-password" required />
+      <button class="pill brand" type="submit">Sign in</button>
+    </form>
+    <p class="adm-err" id="loginErr"></p>
+  </section>
+
+  <section id="dash" hidden>
+    <div class="legal-card">
+      <p class="legal-kicker">Admin <span class="adm-mode" id="mode"></span></p>
+      <h1>Dashboard</h1>
+      <div class="adm-stats">
+        <div><b id="stCount">–</b><span>Reports sold</span></div>
+        <div><b id="stTotal">–</b><span>Revenue (before Stripe fees)</span></div>
+        <div><b id="stLast">–</b><span>Last sale</span></div>
+      </div>
+      <p class="adm-note">While you're signed in here, every results page in this browser shows the full report for free.</p>
+    </div>
+
+    <div class="legal-card">
+      <h2>Open any report free</h2>
+      <form id="openForm" class="adm-form">
+        <input id="openInput" placeholder="Paste a results link or 36-digit answer code" />
+        <button class="pill brand" type="submit">Open</button>
+      </form>
+      <p class="adm-err" id="openErr"></p>
+      <h2 style="margin-top:26px">All 16 subtypes</h2>
+      <div class="adm-subs" id="subs"></div>
+    </div>
+
+    <div class="legal-card">
+      <h2>Sales</h2>
+      <div class="adm-table-wrap"><table class="adm-table"><thead><tr><th>Date</th><th>Type</th><th>Buyer email</th><th>Amount</th><th></th></tr></thead><tbody id="sales"><tr><td colspan="5">Loading…</td></tr></tbody></table></div>
+      <p class="adm-note">Refunds and full payment details are in your <a href="https://dashboard.stripe.com/payments" target="_blank" rel="noopener">Stripe dashboard</a>.</p>
+    </div>
+  </section>
+</main>
+<script src="data.js"></script>
+<script>
+const SAMPLES = [{"k": "inventor-BF", "r": "353344134424442444135413234424342344", "name": "The Firestarter", "type": "Inventor"}, {"k": "inventor-BV", "r": "435333343444443434543443334453334443", "name": "The Wildcard", "type": "Inventor"}, {"k": "inventor-DF", "r": "342235324523443323423422323322332242", "name": "The Daydreamer", "type": "Inventor"}, {"k": "inventor-DV", "r": "223223223422332333322333323322332243", "name": "The Muse", "type": "Inventor"}, {"k": "architect-BF", "r": "435354523453445233543353523453454244", "name": "The Rapid Prototyper", "type": "Architect"}, {"k": "architect-BV", "r": "444444554354435434444553445444335444", "name": "The Tinkerer", "type": "Architect"}, {"k": "architect-DF", "r": "333333423254423341423242432432333334", "name": "The Perfectionist", "type": "Architect"}, {"k": "architect-DV", "r": "332222333232222122312332332331224223", "name": "The Craftsperson", "type": "Architect"}, {"k": "auditor-BF", "r": "433354335434533344435444433444454344", "name": "The Detective", "type": "Auditor"}, {"k": "auditor-BV", "r": "443444454545555455355545444534553455", "name": "The Scout", "type": "Auditor"}, {"k": "auditor-DF", "r": "532144335433433253324322233423342245", "name": "The Scholar", "type": "Auditor"}, {"k": "auditor-DV", "r": "433343233332324333333232322433223333", "name": "The Navigator", "type": "Auditor"}, {"k": "operator-BF", "r": "332434352435232435353525254235533442", "name": "The Trailblazer", "type": "Operator"}, {"k": "operator-BV", "r": "433453355434554445353534343425444553", "name": "The Fixer", "type": "Operator"}, {"k": "operator-DF", "r": "321232142314222322332223243222322423", "name": "The Conductor", "type": "Operator"}, {"k": "operator-DV", "r": "343422343233233323333334242224332343", "name": "The Anchor", "type": "Operator"}];
+const KEY = "mindprint.admin.v1", $ = (s) => document.querySelector(s);
+const tok = () => localStorage.getItem(KEY) || "";
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const money = (c, cur = "usd") => (c / 100).toLocaleString(undefined, { style: "currency", currency: cur.toUpperCase() });
+
+function showDash(on) { $("#login").hidden = on; $("#dash").hidden = !on; $("#signOut").hidden = !on; }
+
+$("#subs").innerHTML = SAMPLES.map((s) => {
+  const t = s.k.split("-")[0];
+  return `<a class="adm-sub" href="/?r=${s.r}" target="_blank"><span class="adm-dot" style="background:${TYPES[t].color}"></span><b>${esc(s.type)}-${s.k.split("-")[1]}</b><span>${esc(s.name)}</span></a>`;
+}).join("");
+
+$("#loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault(); $("#loginErr").textContent = "";
+  const res = await fetch("/api/admin-login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password: $("#pw").value }) });
+  const j = await res.json().catch(() => ({}));
+  if (!res.ok) { $("#loginErr").textContent = j.error || "Sign-in failed."; return; }
+  localStorage.setItem(KEY, j.token); $("#pw").value = ""; load();
+});
+$("#signOut").addEventListener("click", () => { localStorage.removeItem(KEY); showDash(false); });
+$("#openForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const m = $("#openInput").value.match(/[1-5]{36}/);
+  $("#openErr").textContent = m ? "" : "That doesn't contain a valid 36-digit answer code.";
+  if (m) window.open(`/?r=${m[0]}`, "_blank");
+});
+
+async function load() {
+  if (!tok()) return showDash(false);
+  const res = await fetch("/api/admin-sales", { headers: { "x-admin-token": tok() } });
+  if (res.status === 401) { localStorage.removeItem(KEY); return showDash(false); }
+  showDash(true);
+  const j = await res.json().catch(() => ({}));
+  if (!res.ok) { $("#sales").innerHTML = `<tr><td colspan="5">${esc(j.error || "Couldn't load sales.")}</td></tr>`; return; }
+  $("#mode").textContent = j.mode === "live" ? "LIVE" : "TEST MODE";
+  $("#mode").className = "adm-mode " + j.mode;
+  $("#stCount").textContent = j.count;
+  $("#stTotal").textContent = money(j.total);
+  $("#stLast").textContent = j.sales[0] ? new Date(j.sales[0].created).toLocaleDateString() : "None yet";
+  $("#sales").innerHTML = j.sales.length ? j.sales.map((s) => {
+    const [t, c] = (s.type || "-").split("-");
+    return `<tr><td>${new Date(s.created).toLocaleString()}</td><td>${TYPES[t] ? esc(TYPES[t].name + "-" + c) : "–"}</td><td>${esc(s.email || "–")}</td><td>${money(s.amount, s.currency)}</td><td>${s.r ? `<a href="/?r=${s.r}" target="_blank">Open report</a>` : ""}</td></tr>`;
+  }).join("") : `<tr><td colspan="5">No sales yet.</td></tr>`;
+}
+load();
+</script>
+</body>
+</html>

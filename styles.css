@@ -293,3 +293,57 @@ a.pill{text-decoration:none;display:inline-block}
 .pill.soon:hover{transform:none}
 
 .legal-card .ph{background:#FBEFD0;color:#7A5A0C;padding:0 4px;border-radius:4px}
+
+/* ---------- paid report ---------- */
+article.card{position:relative}
+article.card.locked .chart{filter:blur(7px) saturate(.6);opacity:.55;pointer-events:none;user-select:none}
+.lock-over{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;border:1.5px solid var(--gold);color:#14326B;font:600 14px/1.2 var(--body,Poppins),sans-serif;padding:14px 20px;border-radius:16px;box-shadow:0 14px 30px rgba(5,20,55,.18);cursor:pointer}
+.lock-over span{font-size:22px}
+.lock-over:hover{background:#FFF8E6}
+.paywall{position:relative;margin-top:36px;min-height:520px}
+.pw-loading{text-align:center;padding:60px 0;color:#fff;font-weight:600}
+.pw-ghost{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;filter:blur(3px);opacity:.6}
+.pw-ghost-card{background:#fff;border-radius:var(--r);padding:22px;min-height:150px;display:flex;flex-direction:column;gap:10px}
+.pw-ghost-card b{font-family:var(--display);color:#131C2E}
+.pw-ghost-card i{display:block;height:10px;border-radius:6px;background:#E5E9F2}
+.pw-card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,92%);background:#fff;color:#131C2E;border-radius:26px;padding:34px 34px 26px;text-align:center;border-top:4px solid var(--gold);box-shadow:0 40px 80px rgba(5,20,55,.35)}
+.pw-cat{width:84px;margin:-76px auto 6px;filter:drop-shadow(0 8px 14px rgba(5,20,55,.25))}
+.pw-card h3{font-family:var(--display);font-weight:800;font-size:clamp(26px,3vw,34px);letter-spacing:-.03em;margin:4px 0 14px}
+.pw-card .ticks{text-align:left;margin:0 auto 20px;max-width:430px}
+.pw-card .ticks li{color:#33405A}
+.pw-card .eyebrow{color:#7A5A0C}
+.pw-fine{font-size:12px;color:#5B6680;margin-top:14px;line-height:1.55}
+.pw-fine a{color:#1E4FA3}
+.admin-flag{margin-top:30px;background:#F2C14E;color:#14326B;font-weight:700;text-align:center;border-radius:999px;padding:8px 16px;font-size:13px}
+@media (max-width:760px){.pw-ghost{grid-template-columns:1fr 1fr}.paywall{min-height:640px}.pw-card{padding:28px 20px 22px}}
+
+/* ---------- admin ---------- */
+.admin{display:grid;gap:22px}
+.adm-form{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.adm-form input{flex:1;min-width:220px;font:inherit;font-size:15px;padding:12px 16px;border:1.5px solid #D5DBE7;border-radius:999px;outline:none}
+.adm-form input:focus{border-color:#1E4FA3}
+.adm-err{color:#B42318;font-size:14px;margin-top:10px;min-height:1em}
+.adm-mode{margin-left:8px;padding:2px 8px;border-radius:999px;font-size:11px;letter-spacing:.08em}
+.adm-mode.test{background:#FBEFD0;color:#7A5A0C}.adm-mode.live{background:#DDF3EC;color:#0B6B57}
+.adm-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:6px}
+.adm-stats div{background:#F4F6FB;border-radius:16px;padding:18px}
+.adm-stats b{display:block;font-family:var(--display);font-size:30px;font-weight:800;color:#131C2E;letter-spacing:-.02em}
+.adm-stats span{font-size:13px;color:#5B6680}
+.adm-note{font-size:13.5px;color:#5B6680;margin-top:14px}
+.adm-subs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.adm-sub{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1.5px solid #E5E9F2;border-radius:14px;text-decoration:none;color:#131C2E;position:relative}
+.adm-sub:hover{border-color:#1E4FA3;background:#F7F9FD}
+.adm-sub b{font-size:14px}.adm-sub span{font-size:12.5px;color:#5B6680}
+.adm-dot{position:absolute;right:12px;top:14px;width:10px;height:10px;border-radius:50%}
+.adm-table-wrap{overflow-x:auto}
+.adm-table{width:100%;border-collapse:collapse;font-size:14px}
+.adm-table th{text-align:left;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#5B6680;padding:8px 10px;border-bottom:1.5px solid #E5E9F2}
+.adm-table td{padding:10px;border-bottom:1px solid #EEF1F6;color:#33405A;white-space:nowrap}
+@media (max-width:760px){.adm-subs{grid-template-columns:1fr 1fr}.adm-stats{grid-template-columns:1fr}}
+.paywall{min-height:0;padding:80px 0 10px}
+.pw-ghost{position:absolute;inset:0;overflow:hidden;align-content:start}
+.pw-card{position:relative;left:auto;top:auto;transform:none;margin:0 auto}
+.pw-card .pill{display:block;width:fit-content;margin:0 auto}
+@media (max-width:760px){.paywall{min-height:0}}
+#dash{display:grid;gap:22px}
+#dash[hidden]{display:none}

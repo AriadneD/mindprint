@@ -361,37 +361,129 @@ function statTiles(r) {
 }
 
 /* ---------------- profile ---------------- */
-function renderProfile(r) {
-  const [p, s, , l] = r.rank;
-  const t = TYPES[p], st = TYPES[s], lt = TYPES[l];
-  const blend = BLENDS[`${p}-${s}`];
-  const ic = (k, txt) => `<span class="ic" style="background:${C(k)}">${txt}</span>`;
-  const list = (arr, k) => `<ul style="--accent:${C(k)}">${arr.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
-  const kv = (obj) => `<div class="kv">${Object.entries(obj).map(([k, v]) => `<div><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join("")}</div>`;
-  const others = CYCLE.filter((k) => k !== p);
-  const opposite = { inventor: "operator", operator: "inventor", architect: "auditor", auditor: "architect" }[p];
-  const pairs = others.map((k) => `<div class="pair"><div class="pd cat-pd">${catAvatar(k, 52)}</div><div><b>With an ${T(k)}</b><span class="chem">${k === opposite ? "Opposite corner" : "Neighbour"}</span><p>${esc(PAIRS[p][k])}</p></div></div>`).join("");
+/* ---------------- paid report: unlock state ---------------- */
+const UNLOCK_KEY = "mindprint.unlocks.v1", ADMIN_KEY = "mindprint.admin.v1";
+const getJSON = (k) => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch { return {}; } };
+const unlockFor = (rc) => getJSON(UNLOCK_KEY)[rc] || null;
+function rememberUnlock(rc, k) { const m = getJSON(UNLOCK_KEY); m[rc] = k; try { localStorage.setItem(UNLOCK_KEY, JSON.stringify(m)); } catch {} }
+function adminToken() { try { return localStorage.getItem(ADMIN_KEY) || ""; } catch { return ""; } }
+let premium = null; // server report for the current result, once unlocked
 
+async function api(path, opts = {}) {
+  const res = await fetch(path, { ...opts, headers: { "Content-Type": "application/json", ...(adminToken() ? { "x-admin-token": adminToken() } : {}), ...(opts.headers || {}) } });
+  let body = {}; try { body = await res.json(); } catch {}
+  return { ok: res.ok, status: res.status, body };
+}
+
+async function loadPremium(r) {
+  const rc = r.a.join(""), q = new URLSearchParams(location.search);
+  premium = null;
+  const sid = q.get("session_id");
+  if (sid) {
+    $("#premium").innerHTML = `<div class="paywall"><p class="pw-loading">Confirming your payment…</p></div>`;
+    const u = await api(`/api/unlock?session_id=${encodeURIComponent(sid)}`);
+    if (u.ok && u.body.r === rc) { rememberUnlock(rc, u.body.k); toast("Payment confirmed. Enjoy your full report!"); }
+    else toast(u.body.error || "We couldn't confirm that payment.");
+  }
+  if (q.get("canceled")) toast("Checkout canceled. Your free profile is still here.");
+  const urlK = q.get("k");
+  if (urlK && !unlockFor(rc)) rememberUnlock(rc, urlK);
+  const k = unlockFor(rc);
+  if (sid || q.get("canceled")) history.replaceState(null, "", `?r=${rc}${k ? `&k=${k}` : ""}`);
+  if (!k && !adminToken()) {
+    const st = await api("/api/status");
+    return renderPaywall(r, st.ok && st.body.payments ? "" : "soon");
+  }
+  const rep = await api(`/api/report?r=${rc}${k ? `&k=${encodeURIComponent(k)}` : ""}`);
+  if (!rep.ok) return renderPaywall(r, rep.status === 503 ? "soon" : "");
+  premium = rep.body;
+  renderPremium(r, premium);
+}
+
+async function startCheckout(btn) {
+  btn.disabled = true; const label = btn.textContent; btn.textContent = "Opening secure checkout…";
+  const res = await api("/api/checkout", { method: "POST", body: JSON.stringify({ r: result.a.join("") }) });
+  if (res.ok && res.body.url) { location.href = res.body.url; return; }
+  btn.disabled = false; btn.textContent = label;
+  toast(res.status === 503 ? "Full reports are coming soon." : res.body.error || "Checkout isn't available right now.");
+}
+
+/* ---------------- profile ---------------- */
+const ic = (k, txt) => `<span class="ic" style="background:${C(k)}">${txt}</span>`;
+const list = (arr, k) => `<ul style="--accent:${C(k)}">${arr.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+const kv = (obj) => `<div class="kv">${Object.entries(obj).map(([k, v]) => `<div><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join("")}</div>`;
+const LOCKED_CHARTS = ["chCycle", "chFacets", "chSub"];
+
+function renderProfile(r) {
+  const [p, s] = r.rank;
+  const t = TYPES[p], blend = BLENDS[`${p}-${s}`];
   $("#profile").innerHTML = `
-  <div class="p-band"><p class="eyebrow">Your full profile</p><h2>${esc(blend[0])}</h2></div>
+  <div class="p-band"><p class="eyebrow">Your free profile</p><h2>${esc(blend[0])}</h2></div>
   <div class="p-grid">
     <div class="p-card feature w4"><p class="big">${esc(t.summary)}</p></div>
     <div class="p-card w2"><h4>${ic(p, "★")}Your pattern</h4><p><b style="color:${INK}">${r.pattern}.</b> ${esc(PATTERNS[r.pattern])}</p><p><b style="color:${INK}">${T(p)} + ${T(s)}:</b> ${esc(blend[1])}</p></div>
-
-    <div class="p-card"><h4>${ic(p, "⚡")}Superpowers</h4>${list(t.superpowers, p)}<p style="margin-top:14px">Your ${st.name} side adds: <i>${esc(st.superpowers[0].toLowerCase())}</i>.</p></div>
-    <div class="p-card"><h4>${ic(l, "◐")}Blind spots to watch</h4>${list(t.blindSpots, l)}<p style="margin-top:14px">Your quietest mind is <b style="color:${INK}">${lt.name}</b>, so you may give less attention to <i>${esc(lt.gap)}</i>. That's a blind spot, not a lack of ability.</p></div>
-
-    <div class="p-card w2"><h4>${ic(p, "♥")}What you need</h4><p>${esc(t.needs)}</p></div>
-    <div class="p-card w2"><h4>${ic(p, "◉")}How others see you</h4><p>${esc(t.perception)}</p></div>
-    <div class="p-card w2"><h4>${ic(p, "!")}Under pressure</h4><p>${esc(t.pressure)}</p></div>
   </div>
-
   <div class="p-band"><p class="eyebrow">Your subtype</p><h2>${t.name}-${r.sub.code}: ${esc(r.sub.name)}</h2></div>
   <div class="p-grid">
     <div class="p-card feature w4" style="display:flex;gap:24px;align-items:center"><div style="flex:none">${catAvatar(p, 120)}</div><div><p class="big" style="font-size:clamp(20px,2.3vw,28px)">${esc(r.sub.d)}</p></div></div>
     <div class="p-card w2"><h4>${ic(p, r.sub.code[0])}${SUBTYPE_AXES.tempo[r.sub.code[0]].name} tempo</h4><p>${esc(SUBTYPE_AXES.tempo[r.sub.code[0]].d)}</p><h4 style="margin-top:18px">${ic(p, r.sub.code[1])}${SUBTYPE_AXES.range[r.sub.code[1]].name} range</h4><p>${esc(SUBTYPE_AXES.range[r.sub.code[1]].d)}</p></div>
-    <div class="p-card"><h4>${ic(p, "+")}Your subtype's edge</h4><p>${esc(r.sub.edge)}</p></div>
-    <div class="p-card"><h4>${ic(l, "!")}Your subtype's trap</h4><p>${esc(r.sub.watch)}</p></div>
+  </div>
+  <div id="premium"></div>`;
+}
+
+function lockCharts(on) {
+  const demo = on ? score(new Array(N).fill(3).map((v, i) => (i % 5 === 0 ? 5 : i % 3 === 0 ? 2 : 4))) : result;
+  $("#chCycle").innerHTML = chartCycle(demo);
+  $("#chFacets").innerHTML = chartFacets(demo);
+  $("#chSub").innerHTML = chartSub(demo);
+  LOCKED_CHARTS.forEach((id) => {
+    const card = $("#" + id).closest(".dash-card") || $("#" + id).parentElement;
+    card.classList.toggle("locked", on);
+    card.querySelector(".lock-over")?.remove();
+    if (on) card.insertAdjacentHTML("beforeend", `<button class="lock-over" type="button"><span>🔒</span>Unlock with the full report</button>`);
+  });
+  document.querySelectorAll(".lock-over").forEach((b) => b.addEventListener("click", () => $("#premium").scrollIntoView({ behavior: "smooth", block: "start" })));
+}
+
+function renderPaywall(r, state = "") {
+  lockCharts(true);
+  const t = TYPES[r.rank[0]];
+  const items = ["Your superpowers and blind spots", "What you need, how others see you, and how you act under pressure", "Your subtype's edge and its trap", "Work style, careers that fit, and how to work with you", "How you collaborate with each of the other three minds", "Life, relationships and your personal growth plan", "Three more charts: creative cycle, nine traits and subtype map"];
+  $("#premium").innerHTML = `
+  <div class="paywall">
+    <div class="pw-ghost" aria-hidden="true">${["Superpowers", "Blind spots", "At work", "Your collaborators", "In life", "Your next level"].map((h) => `<div class="pw-ghost-card"><b>${h}</b><i></i><i></i><i style="width:60%"></i></div>`).join("")}</div>
+    <div class="pw-card">
+      <div class="pw-cat">${catAvatar(r.rank[0], 84)}</div>
+      <p class="eyebrow">Full report</p>
+      <h3>See the whole ${esc(t.name)} in you</h3>
+      <ul class="ticks">${items.map((x) => `<li>${x}</li>`).join("")}</ul>
+      ${state === "soon"
+        ? `<button class="pill brand xl soon" disabled>Full reports · Coming soon</button>`
+        : `<button class="pill brand xl" id="btnUnlock" type="button">Unlock full report · $1</button>`}
+      <p class="pw-fine">One-time payment through Stripe. No account or subscription. Your results link stays unlocked, on any device. By purchasing you agree to our <a href="/terms">Terms</a>.</p>
+    </div>
+  </div>`;
+  $("#btnUnlock")?.addEventListener("click", (e) => startCheckout(e.currentTarget));
+}
+
+function renderPremium(r, d) {
+  lockCharts(false);
+  const [p, , , l] = r.rank;
+  const t = d.type, lt = TYPES[l], st = TYPES[r.rank[1]];
+  const others = CYCLE.filter((k) => k !== p);
+  const opposite = { inventor: "operator", operator: "inventor", architect: "auditor", auditor: "architect" }[p];
+  const pairs = others.map((k) => `<div class="pair"><div class="pd cat-pd">${catAvatar(k, 52)}</div><div><b>With an ${T(k)}</b><span class="chem">${k === opposite ? "Opposite corner" : "Neighbour"}</span><p>${esc(d.pairs[k])}</p></div></div>`).join("");
+  $("#premium").innerHTML = `
+  ${d.admin ? `<div class="admin-flag">Admin view · full report unlocked for free</div>` : ""}
+  <div class="p-band"><p class="eyebrow">Your full report</p><h2>Strengths and blind spots</h2></div>
+  <div class="p-grid">
+    <div class="p-card"><h4>${ic(p, "⚡")}Superpowers</h4>${list(t.superpowers, p)}<p style="margin-top:14px">Your ${st.name} side adds: <i>${esc(d.secondSuperpower.toLowerCase())}</i>.</p></div>
+    <div class="p-card"><h4>${ic(l, "◐")}Blind spots to watch</h4>${list(t.blindSpots, l)}<p style="margin-top:14px">Your quietest mind is <b style="color:${INK}">${lt.name}</b>, so you may give less attention to <i>${esc(lt.gap)}</i>. That's a blind spot, not a lack of ability.</p></div>
+    <div class="p-card w2"><h4>${ic(p, "♥")}What you need</h4><p>${esc(t.needs)}</p></div>
+    <div class="p-card w2"><h4>${ic(p, "◉")}How others see you</h4><p>${esc(t.perception)}</p></div>
+    <div class="p-card w2"><h4>${ic(p, "!")}Under pressure</h4><p>${esc(t.pressure)}</p></div>
+    <div class="p-card"><h4>${ic(p, "+")}Your subtype's edge</h4><p>${esc(d.sub.edge)}</p></div>
+    <div class="p-card"><h4>${ic(l, "!")}Your subtype's trap</h4><p>${esc(d.sub.watch)}</p></div>
   </div>
 
   <div class="p-band"><p class="eyebrow">At work</p><h2>How you work best</h2></div>
@@ -405,13 +497,13 @@ function renderProfile(r) {
   <div class="p-band"><p class="eyebrow">In life</p><h2>Beyond the office</h2></div>
   <div class="p-grid">
     <div class="p-card w4"><h4>${ic(p, "☀")}Life &amp; relationships</h4>${kv(t.life)}</div>
-    <div class="p-card w2" style="display:flex;flex-direction:column;justify-content:space-between"><h4>${ic(p, "“")}Your motto</h4><p class="quote">“${esc(t.motto)}”</p><p style="margin-top:16px;font-size:13px">Superpower in one word: <b style="color:${INK}">${t.superpowerWord}</b></p></div>
+    <div class="p-card w2" style="display:flex;flex-direction:column;justify-content:space-between"><h4>${ic(p, "“")}Your motto</h4><p class="quote">“${esc(TYPES[p].motto)}”</p><p style="margin-top:16px;font-size:13px">Superpower in one word: <b style="color:${INK}">${TYPES[p].superpowerWord}</b></p></div>
   </div>
 
   <div class="p-band"><p class="eyebrow">Grow</p><h2>Your next level</h2></div>
   <div class="p-grid">
     <div class="p-card"><h4>${ic(p, "↗")}Growth practices</h4>${list(t.growth, p)}</div>
-    <div class="p-card feature"><h4 style="color:#fff">${ic(l, "?")}Devil's advocate</h4><p class="big" style="font-size:clamp(22px,2.4vw,28px)">${esc(t.question)}</p><p style="margin-top:16px;font-size:14px">Borrow from the ${lt.name}: ${esc(lt.growth[0].charAt(0).toLowerCase() + lt.growth[0].slice(1))}.</p></div>
+    <div class="p-card feature"><h4 style="color:#fff">${ic(l, "?")}Devil's advocate</h4><p class="big" style="font-size:clamp(22px,2.4vw,28px)">${esc(t.question)}</p><p style="margin-top:16px;font-size:14px">Borrow from the ${lt.name}: ${esc(d.leastGrowth.charAt(0).toLowerCase() + d.leastGrowth.slice(1))}.</p></div>
   </div>`;
 }
 
@@ -432,11 +524,10 @@ function showResults(a, shared = false) {
   $("#chRadar").innerHTML = chartRadar(r);
   $("#chDonut").innerHTML = chartDonut(r);
   $("#chSpectrum").innerHTML = chartSpectrum(r);
-  $("#chCycle").innerHTML = chartCycle(r);
-  $("#chFacets").innerHTML = chartFacets(r);
-  $("#chSub").innerHTML = chartSub(r);
   $("#statTiles").innerHTML = statTiles(r);
   renderProfile(r);
+  lockCharts(true);
+  loadPremium(r);
   $("#btnShare").textContent = shared ? "Share this profile" : "Share my profile";
 }
 $("#btnRetake").addEventListener("click", () => { answers = new Array(N).fill(null); save(); startQuiz(); });
@@ -545,7 +636,7 @@ async function buildCard(r) {
 }
 
 let cardBlob = null;
-function shareUrl() { return `${location.origin}${location.pathname}?r=${result.a.join("")}`; }
+function shareUrl() { const rc = result.a.join(""), k = unlockFor(rc); return `${location.origin}${location.pathname}?r=${rc}${k ? `&k=${k}` : ""}`; }
 function siteUrl() { return `${location.origin}${location.pathname}`; }
 function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 2200); }
 

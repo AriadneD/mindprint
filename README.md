@@ -5,3 +5,15 @@ A creative-thinking quiz: 36 statements map you across four minds (**Inventor**,
 Static site with no build step. Open `index.html` or deploy the folder as-is.
 
 *Educational self-reflection tool. Describes preferences, not abilities; not a validated psychometric instrument.*
+
+## Paid report (Stripe)
+
+The free profile runs in the browser. The full report text lives in `api/_premium.js` and is served by Vercel functions only after a verified Stripe payment (or to a signed-in admin).
+
+Environment variables (Vercel → Project → Settings → Environment Variables):
+
+- `STRIPE_SECRET_KEY`: Stripe secret key (`sk_test_…` to test, `sk_live_…` to take real payments). Payments show "Coming soon" until this is set.
+- `ADMIN_PASSWORD`: password for `/admin`.
+- `SITE_URL` (optional): e.g. `https://mindprint.com`, used for Stripe return links.
+
+Changing `STRIPE_SECRET_KEY` changes the signing key, which invalidates existing unlock links. Set the live key once and keep it.
