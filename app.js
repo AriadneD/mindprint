@@ -602,6 +602,14 @@ window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
 renderTypeGrid();
 $("#emblem").innerHTML = compassEmblem();
 $("#watermark").innerHTML = catSilhouette();
+$("#artYou").innerHTML = sceneYou();
+$("#artTeam").innerHTML = sceneTeam();
+$("#btnTeam").addEventListener("click", async () => {
+  const url = `${location.origin}${location.pathname}`;
+  const text = "Let's map our team's creative minds. Take the 6-minute Mindprint quiz and share your result:";
+  if (navigator.share) { try { await navigator.share({ title: "Mindprint for teams", text, url }); return; } catch (e) { if (e.name === "AbortError") return; } }
+  try { await navigator.clipboard.writeText(`${text} ${url}`); toast("Invite link copied. Paste it to your team."); } catch { prompt("Copy this invite:", `${text} ${url}`); }
+});
 const param = new URLSearchParams(location.search).get("r");
 if (param && /^[1-5]{36}$/.test(param)) {
   const a = param.split("").map(Number);

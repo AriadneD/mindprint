@@ -161,3 +161,60 @@ function catSilhouette() {
     <ellipse cx="100" cy="164" rx="54" ry="40"/>
     <path d="M46 92 Q46 64 54 26 L90 52 Q100 49 110 52 L146 26 Q154 64 154 92 Q154 136 100 138 Q46 136 46 92 Z"/></g></svg>`;
 }
+
+/* ---------- Landing scene illustrations ---------- */
+function catIn(type, x, y, w) {
+  const inner = catAvatar(type, 200, { noBg: true }).replace(/^<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "");
+  return `<svg x="${x}" y="${y}" width="${w}" height="${w}" viewBox="0 0 200 200">${inner}</svg>`;
+}
+function sceneRoom(inner) {
+  const ink = "#1d1a33";
+  return `<svg viewBox="0 0 600 420" role="img" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="40,70 330,10 580,60 560,350 300,410 20,340" fill="#EEF2FA"/>
+    <g>
+      <rect x="92" y="62" width="200" height="190" fill="#E2E8F4" stroke="#B9C2D6" stroke-width="8"/>
+      <rect x="300" y="56" width="214" height="196" fill="#E2E8F4" stroke="#B9C2D6" stroke-width="8"/>
+      <g fill="#C9D2E4"><rect x="110" y="150" width="34" height="98"/><rect x="150" y="120" width="26" height="128"/><rect x="182" y="170" width="40" height="78"/><rect x="230" y="135" width="30" height="113"/>
+        <rect x="318" y="140" width="38" height="108"/><rect x="362" y="110" width="28" height="138"/><rect x="396" y="160" width="44" height="88"/><rect x="448" y="128" width="30" height="120"/><rect x="484" y="168" width="24" height="80"/></g>
+      <circle cx="140" cy="96" r="14" fill="#fff"/>
+    </g>
+    <ellipse cx="300" cy="372" rx="250" ry="22" fill="#D7DEEC"/>
+    ${inner}
+  </svg>`;
+}
+function sceneYou() {
+  const ink = "#1d1a33";
+  // a cat studying a big profile board (radar chart) on an easel
+  const board = `<g transform="translate(300 96)">
+      <path d="M40 250 L70 120 M190 250 L160 120 M115 250 L115 200" stroke="#8A6A45" stroke-width="7" stroke-linecap="round"/>
+      <rect x="10" y="0" width="210" height="190" rx="10" fill="#fff" stroke="${ink}" stroke-width="3"/>
+      <rect x="10" y="0" width="210" height="28" rx="10" fill="#14326B"/><rect x="10" y="18" width="210" height="10" fill="#14326B"/>
+      <text x="115" y="19" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="13" fill="#F6DC8E" text-anchor="middle">MY MINDPRINT</text>
+      <g transform="translate(78 108)">
+        <polygon points="0,-58 58,0 0,58 -58,0" fill="none" stroke="#E5E9F2" stroke-width="2"/>
+        <polygon points="0,-29 29,0 0,29 -29,0" fill="none" stroke="#E5E9F2" stroke-width="2"/>
+        <polygon points="0,-36 50,0 0,30 -24,0" fill="#1E4FA3" fill-opacity=".18" stroke="#1E4FA3" stroke-width="2.5"/>
+        <circle cx="0" cy="-36" r="5" fill="#B8860B"/><circle cx="50" cy="0" r="5" fill="#C2410C"/><circle cx="0" cy="30" r="5" fill="#12957A"/><circle cx="-24" cy="0" r="5" fill="#2F6FDB"/></g>
+      <g transform="translate(150 50)"><rect x="0" y="0" width="56" height="9" rx="4" fill="#E5E9F2"/><rect x="0" y="0" width="44" height="9" rx="4" fill="#C2410C"/>
+        <rect x="0" y="20" width="56" height="9" rx="4" fill="#E5E9F2"/><rect x="0" y="20" width="32" height="9" rx="4" fill="#12957A"/>
+        <rect x="0" y="40" width="56" height="9" rx="4" fill="#E5E9F2"/><rect x="0" y="40" width="28" height="9" rx="4" fill="#2F6FDB"/>
+        <rect x="0" y="60" width="56" height="9" rx="4" fill="#E5E9F2"/><rect x="0" y="60" width="22" height="9" rx="4" fill="#B8860B"/>
+        <path d="M2 96 l8 -10 l10 6 l12 -16 l14 4" fill="none" stroke="#1E4FA3" stroke-width="2.5" stroke-linecap="round"/></g>
+    </g>`;
+  const plant = `<g transform="translate(470 290)"><rect x="0" y="40" width="44" height="40" rx="6" fill="#E3B448" stroke="${ink}" stroke-width="2.5"/>
+      <path d="M22 40 C10 20 0 10 4 -6 C16 6 22 20 22 40 C24 18 30 4 44 -4 C46 14 36 28 22 40" fill="#3FB598" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/></g>`;
+  return sceneRoom(board + plant + catIn("mascot", 96, 150, 220));
+}
+function sceneTeam() {
+  const ink = "#1d1a33";
+  // four cats around a table with the compass on a whiteboard
+  const wb = `<g transform="translate(220 36)"><rect x="0" y="0" width="160" height="120" rx="8" fill="#fff" stroke="${ink}" stroke-width="3"/>
+      <g transform="translate(80 60)"><rect x="-44" y="-44" width="44" height="44" fill="#B8860B" opacity=".18"/><rect x="0" y="-44" width="44" height="44" fill="#C2410C" opacity=".18"/>
+        <rect x="-44" y="0" width="44" height="44" fill="#2F6FDB" opacity=".18"/><rect x="0" y="0" width="44" height="44" fill="#12957A" opacity=".18"/>
+        <path d="M-44 0 h88 M0 -44 v88" stroke="${ink}" stroke-width="2"/>
+        <circle cx="-22" cy="-24" r="5" fill="#B8860B"/><circle cx="24" cy="-18" r="5" fill="#C2410C"/><circle cx="-18" cy="22" r="5" fill="#2F6FDB"/><circle cx="20" cy="26" r="5" fill="#12957A"/></g></g>`;
+  const table = `<g><path d="M150 316 h300 l-20 24 h-260 z" fill="#9BB3D8" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M180 340 v28 M420 340 v28" stroke="${ink}" stroke-width="6" stroke-linecap="round"/>
+      <rect x="250" y="300" width="40" height="16" rx="3" fill="#F2C14E" stroke="${ink}" stroke-width="2"/><rect x="310" y="304" width="30" height="12" rx="3" fill="#fff" stroke="${ink}" stroke-width="2"/></g>`;
+  return sceneRoom(wb + catIn("auditor", 30, 176, 150) + catIn("inventor", 150, 150, 150) + catIn("architect", 300, 150, 150) + catIn("operator", 420, 176, 150) + table);
+}
