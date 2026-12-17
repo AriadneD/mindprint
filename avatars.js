@@ -218,3 +218,19 @@ function sceneTeam() {
       <rect x="250" y="300" width="40" height="16" rx="3" fill="#F2C14E" stroke="${ink}" stroke-width="2"/><rect x="310" y="304" width="30" height="12" rx="3" fill="#fff" stroke="${ink}" stroke-width="2"/></g>`;
   return sceneRoom(wb + catIn("auditor", 30, 176, 150) + catIn("inventor", 150, 150, 150) + catIn("architect", 300, 150, 150) + catIn("operator", 420, 176, 150) + table);
 }
+
+function sceneRoad() {
+  const ink = "#1d1a33";
+  // the mascot with a suitcase, a map with a dotted route and pins
+  const map = `<g transform="translate(300 70)">
+      <path d="M0 20 L70 0 L140 20 L210 0 L210 190 L140 210 L70 190 L0 210 Z" fill="#fff" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M70 0 V190 M140 20 V210" stroke="#E5E9F2" stroke-width="3"/>
+      <path d="M30 160 C60 120 90 150 110 110 S160 60 180 50" fill="none" stroke="#1E4FA3" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round"/>
+      ${[[30,160],[110,110],[180,50]].map(([x,y],i)=>`<g transform="translate(${x} ${y})"><path d="M0 0 C-12 -14 -12 -30 0 -30 C12 -30 12 -14 0 0 Z" fill="${["#2F6FDB","#C2410C","#B8860B"][i]}" stroke="${ink}" stroke-width="2.5"/><circle cx="0" cy="-20" r="4" fill="#fff"/></g>`).join("")}
+    </g>`;
+  const bag = `<g transform="translate(230 270)"><rect x="0" y="0" width="74" height="70" rx="10" fill="#14326B" stroke="${ink}" stroke-width="3"/>
+      <path d="M24 0 v-14 h26 v14" fill="none" stroke="${ink}" stroke-width="4"/>
+      <path d="M0 26 h74" stroke="#F2C14E" stroke-width="5"/><circle cx="18" cy="74" r="6" fill="${ink}"/><circle cx="56" cy="74" r="6" fill="${ink}"/>
+      <circle cx="54" cy="46" r="9" fill="#F2C14E"/><path d="M50 46 h8" stroke="#14326B" stroke-width="2.5"/></g>`;
+  return sceneRoom(map + bag + catIn("mascot", 70, 150, 210));
+}

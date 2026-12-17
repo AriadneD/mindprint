@@ -288,3 +288,6 @@ body[data-hue="operator"] .bg{filter:hue-rotate(6deg) brightness(1.04)}
 .legal-foot a{color:#fff;text-decoration:none}
 
 a.pill{text-decoration:none;display:inline-block}
+
+.pill.soon{opacity:.75;cursor:default;transform:none}
+.pill.soon:hover{transform:none}
