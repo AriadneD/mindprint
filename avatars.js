@@ -1,10 +1,10 @@
 /* Mindprint cat avatars: one original cat per mind, drawn as inline SVG. */
 const CAT_STYLE = {
   inventor:  { fur: "#E6AE3E", dark: "#A87708", light: "#FCEBC4", bg: "#FFF4DB" },
-  architect: { fur: "#E34B62", dark: "#A50E2D", light: "#FFDCE2", bg: "#FFEAEE" },
-  auditor:   { fur: "#7C8DDB", dark: "#4B5FC1", light: "#DFE4FA", bg: "#ECEFFC" },
+  architect: { fur: "#E8743F", dark: "#9A330A", light: "#FFE1D1", bg: "#FFEEE4" },
+  auditor:   { fur: "#6E9BEA", dark: "#2F6FDB", light: "#DFE4FA", bg: "#ECEFFC" },
   operator:  { fur: "#3FB598", dark: "#0F7D66", light: "#CFF0E6", bg: "#E1F6EF" },
-  mascot:    { fur: "#FFFFFF", dark: "#C8102E", light: "#FFE6EA", bg: "#FFFFFF" },
+  mascot:    { fur: "#FFFFFF", dark: "#1E4FA3", light: "#FFE6EA", bg: "#FFFFFF" },
 };
 
 function catAvatar(type, size = 120, opts = {}) {
@@ -57,23 +57,37 @@ function catAvatar(type, size = 120, opts = {}) {
     front = `<g transform="translate(134 138) rotate(-30) scale(.92)"><rect x="-5" y="14" width="10" height="30" rx="4" fill="#8A5A3B" stroke="${ink}" stroke-width="2.5"/>
       <circle cx="0" cy="0" r="18" fill="#DDF3FF" fill-opacity=".85" stroke="${ink}" stroke-width="4"/><path d="M-8 -6 q4 -6 10 -6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g>`;
   } else if (type === "operator") {
-    // headset, determined brows, clipboard with checks
-    props = `<path d="M48 92 Q48 34 100 34 Q152 34 152 92" fill="none" stroke="${ink}" stroke-width="6" stroke-linecap="round"/>
-      <rect x="38" y="80" width="16" height="26" rx="7" fill="#FF6B5A" stroke="${ink}" stroke-width="2.5"/>
-      <rect x="146" y="80" width="16" height="26" rx="7" fill="#FF6B5A" stroke="${ink}" stroke-width="2.5"/>
-      <path d="M46 104 Q52 126 78 124" fill="none" stroke="${ink}" stroke-width="3" stroke-linecap="round"/><circle cx="80" cy="124" r="4" fill="${ink}"/>`;
-    eyes = eyesRound(7) + `<path d="M69 76 l18 5 M131 76 l-18 5" stroke="${ink}" stroke-width="4" stroke-linecap="round"/>`;
-    front = `<g transform="translate(100 160)"><rect x="-26" y="-30" width="52" height="58" rx="6" fill="#fff" stroke="${ink}" stroke-width="2.5"/>
-      <rect x="-12" y="-35" width="24" height="10" rx="3" fill="#B8B4CC" stroke="${ink}" stroke-width="2.5"/>
-      <path d="M-16 -12 l4 4 l7 -8 M-16 4 l4 4 l7 -8" fill="none" stroke="${c.dark}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M0 -10 h14 M0 6 h14 M-16 18 h30" stroke="#B8B4CC" stroke-width="3" stroke-linecap="round"/></g>`;
+    // special-forces operator: tactical helmet with flipped-up NVGs, face paint, comms, plate carrier
+    const gear = "#3A4536", gearD = "#252D23", coy = "#B39A6B";
+    props = `<path d="M46 84 Q44 30 100 26 Q156 30 154 84 Q128 70 100 70 Q72 70 46 84 Z" fill="${gear}" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M52 66 h18 M130 66 h18" stroke="${gearD}" stroke-width="5" stroke-linecap="round"/>
+      <path d="M64 40 q36 -14 72 0" fill="none" stroke="${gearD}" stroke-width="2" stroke-dasharray="4 4"/>
+      <path d="M54 74 L58 28 L88 50 Z" fill="${c.fur}" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M146 74 L142 28 L112 50 Z" fill="${c.fur}" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M63 58 L65 40 L79 51 Z" fill="#FFB8C8"/><path d="M137 58 L135 40 L121 51 Z" fill="#FFB8C8"/>
+      <rect x="90" y="34" width="20" height="12" rx="3" fill="${gearD}" stroke="${ink}" stroke-width="2"/>
+      <g transform="translate(100 28)"><rect x="-19" y="-20" width="16" height="22" rx="5" fill="${gearD}" stroke="${ink}" stroke-width="2.5"/>
+        <rect x="3" y="-20" width="16" height="22" rx="5" fill="${gearD}" stroke="${ink}" stroke-width="2.5"/>
+        <circle cx="-11" cy="-19" r="5" fill="#4FE39A" stroke="${ink}" stroke-width="2"/><circle cx="11" cy="-19" r="5" fill="#4FE39A" stroke="${ink}" stroke-width="2"/></g>
+      <path d="M68 102 l12 -2 M68 109 l12 -2 M132 102 l-12 -2 M132 109 l-12 -2" stroke="${gearD}" stroke-width="3.5" stroke-linecap="round"/>
+      <rect x="40" y="82" width="12" height="20" rx="5" fill="${gearD}" stroke="${ink}" stroke-width="2"/>
+      <path d="M46 100 Q50 122 76 122" fill="none" stroke="${ink}" stroke-width="3" stroke-linecap="round"/><circle cx="78" cy="122" r="4" fill="${ink}"/>`;
+    eyes = eyesRound(7) + `<path d="M69 78 l18 5 M131 78 l-18 5" stroke="${ink}" stroke-width="4.5" stroke-linecap="round"/>`;
+    front = `<path d="M56 146 Q100 132 144 146 L148 196 L52 196 Z" fill="${gear}" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M70 140 v18 M130 140 v18" stroke="${gearD}" stroke-width="6" stroke-linecap="round"/>
+      <rect x="64" y="166" width="20" height="22" rx="4" fill="${coy}" stroke="${ink}" stroke-width="2"/>
+      <rect x="90" y="166" width="20" height="22" rx="4" fill="${coy}" stroke="${ink}" stroke-width="2"/>
+      <rect x="116" y="166" width="20" height="22" rx="4" fill="${coy}" stroke="${ink}" stroke-width="2"/>
+      <path d="M64 172 h20 M90 172 h20 M116 172 h20" stroke="${ink}" stroke-width="2"/>
+      <rect x="86" y="146" width="28" height="14" rx="3" fill="${c.dark}" stroke="${ink}" stroke-width="2"/>
+      <path d="M100 149 l2 3.5 h4 l-3 2.5 l1 4 l-4 -2.4 l-4 2.4 l1 -4 l-3 -2.5 h4 z" fill="#F2C14E"/>`;
   }
 
   if (type === "mascot") {
     // crimson collar, gold bell, little gold crown
     props = `<g transform="translate(100 34) rotate(-8)"><path d="M-22 10 L-24 -12 L-11 -1 L0 -16 L11 -1 L24 -12 L22 10 Z" fill="#F2C14E" stroke="#B8860B" stroke-width="2.5" stroke-linejoin="round"/>
-      <circle cx="0" cy="-16" r="3.5" fill="#C8102E"/><circle cx="-24" cy="-12" r="3" fill="#fff"/><circle cx="24" cy="-12" r="3" fill="#fff"/></g>`;
-    front = `<path d="M60 132 Q100 148 140 132" fill="none" stroke="#C8102E" stroke-width="9" stroke-linecap="round"/>
+      <circle cx="0" cy="-16" r="3.5" fill="#1E4FA3"/><circle cx="-24" cy="-12" r="3" fill="#fff"/><circle cx="24" cy="-12" r="3" fill="#fff"/></g>`;
+    front = `<path d="M60 132 Q100 148 140 132" fill="none" stroke="#1E4FA3" stroke-width="9" stroke-linecap="round"/>
       <circle cx="100" cy="146" r="9" fill="#F2C14E" stroke="#B8860B" stroke-width="2.5"/><path d="M95 148 h10" stroke="#B8860B" stroke-width="2.5" stroke-linecap="round"/>`;
     eyes = eyesRound(8);
   }
@@ -91,4 +105,23 @@ function mascotSeal() {
     <svg x="22" y="22" width="156" height="156" viewBox="0 0 200 200">${catAvatar("mascot", 200, { noBg: true }).replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "")}</svg>
     <path id="arc" d="M30 100 A70 70 0 0 0 170 100" fill="none"/>
   </svg>`;
+}
+
+/* Creative ID emblem: the four-quadrant compass. */
+function compassEmblem() {
+  return `<svg viewBox="0 0 120 120" role="img" aria-label="Four-quadrant creative compass" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="60" cy="60" r="54" fill="none" stroke="#F6DC8E" stroke-width="2" stroke-dasharray="3 5"/>
+    <circle cx="60" cy="60" r="42" fill="rgba(255,255,255,.08)" stroke="#F6DC8E" stroke-width="2"/>
+    <path d="M60 22 v76 M22 60 h76" stroke="rgba(255,255,255,.75)" stroke-width="2"/>
+    <circle cx="44" cy="44" r="7" fill="#F2C14E"/><circle cx="76" cy="44" r="7" fill="#FFFFFF"/>
+    <circle cx="44" cy="76" r="7" fill="#AFC0FF"/><circle cx="76" cy="76" r="7" fill="#6FE0C0"/>
+    <circle cx="67" cy="51" r="5" fill="#fff" stroke="#F2C14E" stroke-width="2"/>
+  </svg>`;
+}
+/* Plain cat silhouette for the card watermark (no details). */
+function catSilhouette() {
+  return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><g fill="#fff">
+    <path d="M150 182 C196 176 198 124 172 108" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round"/>
+    <ellipse cx="100" cy="164" rx="54" ry="40"/>
+    <path d="M46 92 Q46 64 54 26 L90 52 Q100 49 110 52 L146 26 Q154 64 154 92 Q154 136 100 138 Q46 136 46 92 Z"/></g></svg>`;
 }

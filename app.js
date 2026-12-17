@@ -154,7 +154,7 @@ document.addEventListener("mousemove", (e) => {
 });
 
 /* ---------------- charts ---------------- */
-const INK = "#24141a", INK2 = "#5c4a51", INK3 = "#9b8a90", LINE = "#f0e5e7", ACC = "#9E1B32", GOLD = "#D9A73A";
+const INK = "#131C2E", INK2 = "#4A5468", INK3 = "#8A93A6", LINE = "#E5E9F2", ACC = "#1E4FA3", GOLD = "#D9A73A";
 const C = (k) => TYPES[k].color;
 const T = (k) => TYPES[k].name;
 
@@ -260,7 +260,7 @@ function chartSpectrum(r) {
     const side = Math.abs(v) / 36 < 0.06 ? "the middle" : v > 0 ? hi : lo;
     g += `<text x="${x0 - 14}" y="${y + 5}" text-anchor="end" font-size="13.5" font-weight="${v < 0 ? 700 : 500}" style="fill:${v < 0 ? INK : INK3}">${lo}</text>`;
     g += `<text x="${x1 + 14}" y="${y + 5}" font-size="13.5" font-weight="${v > 0 ? 700 : 500}" style="fill:${v > 0 ? INK : INK3}">${hi}</text>`;
-    g += `<rect x="${x0}" y="${y - 5}" width="${x1 - x0}" height="10" rx="5" fill="#f6eceb"/>`;
+    g += `<rect x="${x0}" y="${y - 5}" width="${x1 - x0}" height="10" rx="5" fill="#EDF1F8"/>`;
     [-0.5, 0.5].forEach((f) => (g += `<line x1="${mid + f * half}" y1="${y - 5}" x2="${mid + f * half}" y2="${y + 5}" stroke="#fff" stroke-width="2"/>`));
     g += `<line x1="${mid}" y1="${y - 11}" x2="${mid}" y2="${y + 11}" stroke="${INK3}" stroke-width="1.5"/>`;
     const bx = Math.min(mid, px), bw = Math.abs(px - mid);
@@ -307,7 +307,7 @@ function chartFacets(r) {
   fs.forEach((f, i) => {
     const y = 10 + i * rowH, col = f.owner ? C(f.owner) : INK3;
     g += `<text x="${lx}" y="${y + 14}" text-anchor="end" font-size="13" font-weight="600" style="fill:${INK}">${f.name}</text>`;
-    g += `<rect x="${bx}" y="${y + 4}" width="${bw}" height="14" rx="7" fill="#f6eceb"/>`;
+    g += `<rect x="${bx}" y="${y + 4}" width="${bw}" height="14" rx="7" fill="#EDF1F8"/>`;
     g += `<rect x="${bx}" y="${y + 4}" width="${Math.max(6, (f.v / 100) * bw)}" height="14" rx="7" fill="${col}"/>`;
     g += `<text x="${bx + bw + 12}" y="${y + 15.5}" font-size="13" font-weight="700" style="fill:${INK}">${f.v}</text>`;
     g += `<rect x="0" y="${y}" width="${W}" height="${rowH - 4}" fill="transparent" data-tip="<b>${f.name}: ${f.v}/100</b><br>${esc(f.d)}"/>`;
@@ -457,9 +457,9 @@ async function buildCard(r) {
   const D = '"Bricolage Grotesque", sans-serif', B = '"Poppins", sans-serif';
   // background mesh
   const lg = ctx.createLinearGradient(0, 0, W, H);
-  lg.addColorStop(0, "#4a0513"); lg.addColorStop(0.4, "#9e0f2b"); lg.addColorStop(0.72, "#d1243f"); lg.addColorStop(1, "#e9a83c");
+  lg.addColorStop(0, "#061533"); lg.addColorStop(0.4, "#12357A"); lg.addColorStop(0.72, "#2A5DB8"); lg.addColorStop(1, "#e9a83c");
   ctx.fillStyle = lg; ctx.fillRect(0, 0, W, H);
-  [[150, 160, 520, "rgba(138,10,36,.8)"], [980, 220, 460, "rgba(242,181,60,.55)"], [560, 1250, 600, "rgba(227,48,77,.6)"], [140, 900, 380, t.color + "88"]].forEach(([x, y, rad, c]) => {
+  [[150, 160, 520, "rgba(14,44,107,.8)"], [980, 220, 460, "rgba(242,181,60,.55)"], [560, 1250, 600, "rgba(59,111,209,.6)"], [140, 900, 380, t.color + "88"]].forEach(([x, y, rad, c]) => {
     const g = ctx.createRadialGradient(x, y, 0, x, y, rad); g.addColorStop(0, c); g.addColorStop(1, "rgba(0,0,0,0)"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   });
   ctx.strokeStyle = "rgba(246,220,142,.6)"; ctx.lineWidth = 3; rr(ctx, 24, 24, W - 48, H - 48, 36); ctx.stroke();
@@ -503,7 +503,7 @@ async function buildCard(r) {
   });
   // white panel
   const py = 760, ph = 500;
-  ctx.fillStyle = "#fff"; ctx.shadowColor = "rgba(60,0,12,.35)"; ctx.shadowBlur = 50; ctx.shadowOffsetY = 20;
+  ctx.fillStyle = "#fff"; ctx.shadowColor = "rgba(4,16,48,.35)"; ctx.shadowBlur = 50; ctx.shadowOffsetY = 20;
   rr(ctx, 56, py, W - 112, ph, 44); ctx.fill(); ctx.shadowColor = "transparent";
   // mini compass
   const S = 330, ox = 96, oy = py + 52, cx = ox + S / 2, cy = oy + S / 2;
@@ -523,7 +523,7 @@ async function buildCard(r) {
   r.rank.forEach((k) => {
     ctx.fillStyle = INK; ctx.font = `600 22px ${B}`; ctx.fillText(TYPES[k].name, bx, by + 22);
     ctx.textAlign = "right"; ctx.fillText(`${r.s[k]}/45`, bx + bw, by + 22); ctx.textAlign = "left";
-    ctx.fillStyle = "#f6eceb"; rr(ctx, bx, by + 34, bw, 16, 8); ctx.fill();
+    ctx.fillStyle = "#EDF1F8"; rr(ctx, bx, by + 34, bw, 16, 8); ctx.fill();
     ctx.fillStyle = TYPES[k].color; rr(ctx, bx, by + 34, Math.max(16, ((r.s[k] - 9) / 36) * bw), 16, 8); ctx.fill();
     by += 70;
   });
@@ -533,7 +533,7 @@ async function buildCard(r) {
   specs.forEach(([lo, hi, v], i) => {
     const sx = 96 + i * (sw + 26);
     ctx.fillStyle = INK2; ctx.font = `500 16px ${B}`; ctx.fillText(lo, sx, sy - 14); ctx.textAlign = "right"; ctx.fillText(hi, sx + sw, sy - 14); ctx.textAlign = "left";
-    ctx.fillStyle = "#f6eceb"; rr(ctx, sx, sy, sw, 12, 6); ctx.fill();
+    ctx.fillStyle = "#EDF1F8"; rr(ctx, sx, sy, sw, 12, 6); ctx.fill();
     const mid = sx + sw / 2, dx = mid + (v / 36) * (sw / 2);
     ctx.fillStyle = ACC; rr(ctx, Math.min(mid, dx), sy, Math.max(2, Math.abs(dx - mid)), 12, 5); ctx.fill();
     ctx.fillStyle = INK; ctx.strokeStyle = "#fff"; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(dx, sy + 6, 11, 0, 7); ctx.fill(); ctx.stroke();
@@ -600,7 +600,8 @@ const bar = $(".topbar");
 const onScroll = () => bar.classList.toggle("scrolled", scrollY > 40);
 window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
 renderTypeGrid();
-$("#emblem").innerHTML = mascotSeal();
+$("#emblem").innerHTML = compassEmblem();
+$("#watermark").innerHTML = catSilhouette();
 const param = new URLSearchParams(location.search).get("r");
 if (param && /^[1-5]{36}$/.test(param)) {
   const a = param.split("").map(Number);

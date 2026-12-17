@@ -95,7 +95,7 @@ const TYPES = {
     superpowerWord: "Possibility",
   },
   architect: {
-    name: "Architect", letter: "A", color: "#C8102E", stage: "Design",
+    name: "Architect", letter: "A", color: "#C2410C", stage: "Design",
     gap: "testing and refining ideas before committing to them",
     quad: "Expand · Deliver",
     blurb: "Turns rough sparks into solid designs. Tests assumptions, anticipates what could break and refines until it holds.",
@@ -128,7 +128,7 @@ const TYPES = {
     superpowerWord: "Craft",
   },
   auditor: {
-    name: "Auditor", letter: "Au", color: "#4B5FC1", stage: "Investigate",
+    name: "Auditor", letter: "Au", color: "#2F6FDB", stage: "Investigate",
     gap: "pinning down the underlying problem and gathering enough evidence",
     quad: "Focus · Discover",
     blurb: "Finds the real question first. Probes for causes, checks the evidence and keeps the team solving the right problem.",
