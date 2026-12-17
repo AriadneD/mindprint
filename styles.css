@@ -291,3 +291,5 @@ a.pill{text-decoration:none;display:inline-block}
 
 .pill.soon{opacity:.75;cursor:default;transform:none}
 .pill.soon:hover{transform:none}
+
+.legal-card .ph{background:#FBEFD0;color:#7A5A0C;padding:0 4px;border-radius:4px}
