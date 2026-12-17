@@ -3,6 +3,7 @@ const L = require("./_lib.js");
 module.exports = async (req, res) => {
   try {
     if (!L.verifyAdmin(L.adminFrom(req))) return L.send(res, 401, { error: "Not signed in." });
+    if (!L.configured()) return L.send(res, 200, { mode: "off", count: 0, total: 0, sales: [] });
     const out = []; let starting_after = "";
     for (let page = 0; page < 5; page++) {
       const j = await L.stripe(`checkout/sessions?limit=100${starting_after ? "&starting_after=" + starting_after : ""}`);

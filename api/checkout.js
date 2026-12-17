@@ -5,7 +5,7 @@ module.exports = async (req, res) => {
     if (req.method !== "POST") return L.send(res, 405, { error: "Use POST." });
     const r = req.body && req.body.r;
     if (!L.validR(r)) return L.send(res, 400, { error: "Invalid result code." });
-    if (!L.configured()) return L.send(res, 503, { error: "Payments are not set up yet." });
+    if (!L.paywallOn() || !L.configured()) return L.send(res, 503, { error: "Payments are not set up yet." });
     const site = L.siteUrl(req), { rank, code } = L.score(r);
     const session = await L.stripe("checkout/sessions", {
       method: "POST",

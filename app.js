@@ -390,10 +390,9 @@ async function loadPremium(r) {
   if (urlK && !unlockFor(rc)) rememberUnlock(rc, urlK);
   const k = unlockFor(rc);
   if (sid || q.get("canceled")) history.replaceState(null, "", `?r=${rc}${k ? `&k=${k}` : ""}`);
-  if (!k && !adminToken()) {
-    const st = await api("/api/status");
-    return renderPaywall(r, st.ok && st.body.payments ? "" : "soon");
-  }
+  const st = await api("/api/status");
+  const free = st.ok && st.body.free;
+  if (!free && !k && !adminToken()) return renderPaywall(r, st.ok && st.body.payments ? "" : "soon");
   const rep = await api(`/api/report?r=${rc}${k ? `&k=${encodeURIComponent(k)}` : ""}`);
   if (!rep.ok) return renderPaywall(r, rep.status === 503 ? "soon" : "");
   premium = rep.body;
@@ -418,7 +417,7 @@ function renderProfile(r) {
   const [p, s] = r.rank;
   const t = TYPES[p], blend = BLENDS[`${p}-${s}`];
   $("#profile").innerHTML = `
-  <div class="p-band"><p class="eyebrow">Your free profile</p><h2>${esc(blend[0])}</h2></div>
+  <div class="p-band"><p class="eyebrow">Your profile</p><h2>${esc(blend[0])}</h2></div>
   <div class="p-grid">
     <div class="p-card feature w4"><p class="big">${esc(t.summary)}</p></div>
     <div class="p-card w2"><h4>${ic(p, "★")}Your pattern</h4><p><b style="color:${INK}">${r.pattern}.</b> ${esc(PATTERNS[r.pattern])}</p><p><b style="color:${INK}">${T(p)} + ${T(s)}:</b> ${esc(blend[1])}</p></div>
@@ -526,7 +525,7 @@ function showResults(a, shared = false) {
   $("#chSpectrum").innerHTML = chartSpectrum(r);
   $("#statTiles").innerHTML = statTiles(r);
   renderProfile(r);
-  lockCharts(true);
+  lockCharts(false);
   loadPremium(r);
   $("#btnShare").textContent = shared ? "Share this profile" : "Share my profile";
 }

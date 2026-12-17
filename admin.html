@@ -97,7 +97,7 @@ async function load() {
   showDash(true);
   const j = await res.json().catch(() => ({}));
   if (!res.ok) { $("#sales").innerHTML = `<tr><td colspan="5">${esc(j.error || "Couldn't load sales.")}</td></tr>`; return; }
-  $("#mode").textContent = j.mode === "live" ? "LIVE" : "TEST MODE";
+  $("#mode").textContent = { live: "LIVE", test: "TEST MODE", off: "PAYMENTS OFF · REPORTS FREE" }[j.mode] || "";
   $("#mode").className = "adm-mode " + j.mode;
   $("#stCount").textContent = j.count;
   $("#stTotal").textContent = money(j.total);

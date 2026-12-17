@@ -4,10 +4,13 @@ const P = require("./_premium.js");
 
 const PRICE_CENTS = 100; // $1.00 USD
 
+// Payments are off unless PAYWALL=on is set in Vercel. While off, the full report is free for everyone.
+const paywallOn = () => process.env.PAYWALL === "on";
 function configured() { return !!process.env.STRIPE_SECRET_KEY; }
+const secret = () => process.env.STRIPE_SECRET_KEY || process.env.ADMIN_PASSWORD || "";
 function key() {
-  if (!configured()) { const e = new Error("Payments are not set up yet."); e.status = 503; throw e; }
-  return crypto.createHash("sha256").update("mindprint-signing:" + process.env.STRIPE_SECRET_KEY).digest();
+  if (!secret()) { const e = new Error("Not set up yet."); e.status = 503; throw e; }
+  return crypto.createHash("sha256").update("mindprint-signing:" + secret()).digest();
 }
 const mac = (msg) => crypto.createHmac("sha256", key()).update(msg).digest("base64url").slice(0, 32);
 function safeEq(a, b) { a = Buffer.from(String(a)); b = Buffer.from(String(b)); return a.length === b.length && crypto.timingSafeEqual(a, b); }
@@ -18,7 +21,7 @@ const verifyUnlock = (r, k) => !!k && validR(r) && safeEq(signUnlock(r), k);
 
 function adminToken(days = 30) { const exp = Date.now() + days * 864e5; return `${exp}.${mac("admin:" + exp)}`; }
 function verifyAdmin(t) {
-  if (!t || !configured()) return false;
+  if (!t || !secret()) return false;
   const [exp, sig] = String(t).split(".");
   return Number(exp) > Date.now() && !!sig && safeEq(mac("admin:" + exp), sig);
 }
@@ -69,4 +72,4 @@ function reportFor(r) {
 function send(res, status, body) { res.setHeader("Cache-Control", "no-store"); res.status(status).json(body); }
 function fail(res, e) { send(res, e.status || 500, { error: e.status ? e.message : "Something went wrong." }); }
 
-module.exports = { PRICE_CENTS, configured, validR, signUnlock, verifyUnlock, adminToken, verifyAdmin, adminFrom, stripe, siteUrl, score, reportFor, send, fail, safeEq };
+module.exports = { PRICE_CENTS, paywallOn, configured, validR, signUnlock, verifyUnlock, adminToken, verifyAdmin, adminFrom, stripe, siteUrl, score, reportFor, send, fail, safeEq };

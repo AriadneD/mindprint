@@ -324,7 +324,7 @@ article.card.locked .chart{filter:blur(7px) saturate(.6);opacity:.55;pointer-eve
 .adm-form input:focus{border-color:#1E4FA3}
 .adm-err{color:#B42318;font-size:14px;margin-top:10px;min-height:1em}
 .adm-mode{margin-left:8px;padding:2px 8px;border-radius:999px;font-size:11px;letter-spacing:.08em}
-.adm-mode.test{background:#FBEFD0;color:#7A5A0C}.adm-mode.live{background:#DDF3EC;color:#0B6B57}
+.adm-mode.test,.adm-mode.off{background:#FBEFD0;color:#7A5A0C}.adm-mode.live{background:#DDF3EC;color:#0B6B57}
 .adm-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:6px}
 .adm-stats div{background:#F4F6FB;border-radius:16px;padding:18px}
 .adm-stats b{display:block;font-family:var(--display);font-size:30px;font-weight:800;color:#131C2E;letter-spacing:-.02em}
