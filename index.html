@@ -62,6 +62,10 @@
     <h2 class="display-md">Four minds. <span class="muted">One creative cycle.</span></h2>
     <p class="lede">Every problem moves through four moments: understanding it, imagining options, shaping a solution, and making it happen. Most of us have a favourite moment. Which is yours?</p>
     <div class="type-grid" id="typeGrid"></div>
+    <div class="sub-teaser">
+      <h3 class="display-sm">…and 16 subtypes.</h3>
+      <p>Two extra letters fine-tune your result. <b>Tempo</b>: are you <b>B</b>old or <b>D</b>eliberate? <b>Range</b>: are you <b>F</b>ocused or <b>V</b>ersatile? An Architect-DF is a very different cat from an Architect-BV.</p>
+    </div>
     <div class="center"><button class="pill solid xl" data-go="quiz">Find out where you land →</button></div>
   </section>
 
@@ -88,8 +92,10 @@
 <main id="results" class="view">
   <section class="r-hero">
     <p class="r-shared" id="rShared" hidden>You're viewing someone's shared Mindprint. <button class="link light" data-go="quiz">Take the quiz yourself →</button></p>
+    <div class="r-avatar" id="rAvatar"></div>
     <p class="r-kicker">Your mindprint is</p>
     <h1 class="r-title" id="rTitle"></h1>
+    <p class="r-sub" id="rSub"></p>
     <p class="r-alias" id="rAlias"></p>
     <p class="r-tagline" id="rTagline"></p>
     <div class="r-chips" id="rChips"></div>
@@ -126,8 +132,8 @@
         <div class="chart" id="chFacets"></div>
       </article>
       <article class="card span-2">
-        <header><h3>Answer fingerprint</h3><p>Every response, grouped by mind. Darker means stronger agreement (after reverse-scored items are flipped).</p></header>
-        <div class="chart" id="chHeat"></div>
+        <header><h3>Your subtype</h3><p>Your tempo and range place you in one of four subtypes of your mind.</p></header>
+        <div class="chart" id="chSub"></div>
       </article>
       <article class="card stats span-2" id="statTiles"></article>
     </div>
@@ -169,6 +175,7 @@
 <div class="toast" id="toast"></div>
 
 <script src="data.js"></script>
+<script src="avatars.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

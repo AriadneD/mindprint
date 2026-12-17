@@ -42,7 +42,7 @@ function renderTypeGrid() {
   $("#typeGrid").innerHTML = CYCLE.map((k, i) => {
     const t = TYPES[k];
     return `<div class="tcard"><span class="tc-stage">0${i + 1} · ${t.stage}</span>
-      <div class="tc-dot" style="background:${t.color}">${typeIcon(k)}</div>
+      <div class="tc-cat">${catAvatar(k, 96)}</div>
       <h3>${t.name}</h3><div class="tc-alias">the ${t.alias} · ${t.quad}</div><p>${t.blurb}</p></div>`;
   }).join("");
 }
@@ -132,7 +132,11 @@ function score(a) {
   });
   const total = vals.reduce((p, c) => p + c, 0);
   const mean = a.reduce((p, c) => p + c, 0) / N;
-  return { a, scored, s, rank, x, y, z, pattern, facets, total, mean };
+  const tempo = facets.find((f) => f.k === "ambiguity").v; // 0-100
+  const spread = vals[0] - vals[3]; // 0-36
+  const code = (tempo >= 50 ? "B" : "D") + (spread >= 8 ? "F" : "V");
+  const sub = { code, tempo, spread, ...SUBTYPES[rank[0]][code] };
+  return { a, scored, s, rank, x, y, z, pattern, facets, total, mean, sub };
 }
 
 /* ---------------- tooltip ---------------- */
@@ -312,23 +316,35 @@ function chartFacets(r) {
   return `<svg viewBox="0 0 ${W} ${fs.length * rowH + 10}" role="img" aria-label="Nine creative traits">${g}</svg>${legend}`;
 }
 
-function chartHeat(r) {
-  const ramp = ["#ece9fb", "#c9c1f3", "#9d8fe6", "#6c58d4", "#3f2aa8"];
-  const W = 560, lx = 92, cell = 46, gap = 4, rowH = cell + gap;
+function chartSub(r) {
+  const p = r.rank[0], col = C(p), W = 560, H = 270, ox = 110, oy = 20, w = 340, h = 200;
+  const cx = ox + w / 2, cy = oy + h / 2;
+  const px = ox + (r.sub.tempo / 100) * w;
+  const sp = r.sub.spread;
+  const py = sp >= 8 ? cy - 18 - Math.min(1, (sp - 8) / 16) * (h / 2 - 36) : cy + 18 + (1 - sp / 8) * (h / 2 - 36);
+  const cells = [["DF", ox, oy], ["BF", cx, oy], ["DV", ox, cy], ["BV", cx, cy]];
   let g = "";
-  CYCLE.forEach((k, ri) => {
-    const items = QUESTIONS.map((q, i) => ({ ...q, n: i + 1 })).filter((q) => q.t === k);
-    const y = ri * rowH;
-    g += `<rect x="0" y="${y + cell / 2 - 5}" width="10" height="10" rx="3" fill="${C(k)}"/>`;
-    g += `<text x="16" y="${y + cell / 2 + 4}" font-size="13" font-weight="600" style="fill:${INK}">${T(k)}</text>`;
-    items.forEach((q, ci) => {
-      const v = r.scored[q.n - 1], x = lx + ci * (cell + gap);
-      g += `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="8" fill="${ramp[v - 1]}" data-tip="<b>#${q.n}</b> ${esc(q.q)}<br>Your answer: ${SCALE[r.a[q.n - 1] - 1]}${q.r ? " (reverse-scored)" : ""}"/>`;
-      g += `<text x="${x + cell / 2}" y="${y + cell / 2 + 4}" text-anchor="middle" font-size="11" font-weight="600" pointer-events="none" style="fill:${v >= 4 ? "#fff" : INK2}">${q.n}</text>`;
-    });
+  cells.forEach(([code, x, y]) => {
+    const me = code === r.sub.code;
+    g += `<rect x="${x + 2}" y="${y + 2}" width="${w / 2 - 4}" height="${h / 2 - 4}" rx="14" fill="${col}" opacity="${me ? 0.2 : 0.06}"/>`;
+    g += `<text x="${x + w / 4}" y="${y + h / 4 - 4}" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="20" style="fill:${me ? INK : INK3}">${code}</text>`;
+    g += `<text x="${x + w / 4}" y="${y + h / 4 + 16}" text-anchor="middle" font-size="12" style="fill:${me ? INK : INK3}">${SUBTYPES[p][code].name}</text>`;
   });
-  const legend = `<div class="legend"><span>Weaker</span>${ramp.map((c) => `<span><i style="background:${c};margin:0"></i></span>`).join("")}<span>Stronger agreement</span></div>`;
-  return `<svg viewBox="0 0 ${W} ${4 * rowH}" role="img" aria-label="Answer heatmap">${g}</svg>${legend}`;
+  g += `<text x="${ox - 12}" y="${oy + h / 4 + 4}" text-anchor="end" font-size="12.5" font-weight="600" style="fill:${INK2}">Focused</text>`;
+  g += `<text x="${ox - 12}" y="${oy + (3 * h) / 4 + 4}" text-anchor="end" font-size="12.5" font-weight="600" style="fill:${INK2}">Versatile</text>`;
+  g += `<text x="${ox + w / 4}" y="${oy + h + 22}" text-anchor="middle" font-size="12.5" font-weight="600" style="fill:${INK2}">← Deliberate</text>`;
+  g += `<text x="${ox + (3 * w) / 4}" y="${oy + h + 22}" text-anchor="middle" font-size="12.5" font-weight="600" style="fill:${INK2}">Bold →</text>`;
+  g += `<text x="${ox + w + 14}" y="${cy + 4}" font-size="11" style="fill:${INK3}">Range</text>`;
+  g += `<text x="${cx}" y="${oy + h + 42}" text-anchor="middle" font-size="11" style="fill:${INK3}">Tempo (comfort with ambiguity)</text>`;
+  g += `<circle cx="${px}" cy="${py}" r="22" fill="${col}" opacity=".2"/>`;
+  g += `<circle cx="${px}" cy="${py}" r="10" fill="${INK}" stroke="#fff" stroke-width="3"/>`;
+  g += `<circle cx="${px}" cy="${py}" r="22" fill="transparent" data-tip="<b>${TYPES[p].name}-${r.sub.code}</b><br>Tempo ${r.sub.tempo}/100 (${r.sub.tempo >= 50 ? "Bold" : "Deliberate"})<br>Range: ${sp}-point gap between minds (${sp >= 8 ? "Focused" : "Versatile"})"/>`;
+  const svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Subtype map: ${TYPES[p].name}-${r.sub.code}">${g}</svg>`;
+  const grid = `<div class="sub-grid" style="--accent:${col};margin-top:14px">${["BF", "BV", "DF", "DV"].map((code) => {
+    const st = SUBTYPES[p][code], me = code === r.sub.code;
+    return `<div class="sub-cell${me ? " me" : ""}">${me ? '<span class="you">YOU</span>' : ""}<div class="sc-code">${TYPES[p].name.toUpperCase()}-${code}</div><b>${st.name}</b><p>${esc(st.d)}</p></div>`;
+  }).join("")}</div>`;
+  return svg + grid;
 }
 
 function statTiles(r) {
@@ -354,7 +370,7 @@ function renderProfile(r) {
   const kv = (obj) => `<div class="kv">${Object.entries(obj).map(([k, v]) => `<div><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join("")}</div>`;
   const others = CYCLE.filter((k) => k !== p);
   const opposite = { inventor: "operator", operator: "inventor", architect: "auditor", auditor: "architect" }[p];
-  const pairs = others.map((k) => `<div class="pair"><div class="pd" style="background:${C(k)}">${typeIcon(k, 20)}</div><div><b>With an ${T(k)}</b><span class="chem">${k === opposite ? "Opposite corner" : "Neighbour"}</span><p>${esc(PAIRS[p][k])}</p></div></div>`).join("");
+  const pairs = others.map((k) => `<div class="pair"><div class="pd cat-pd">${catAvatar(k, 52)}</div><div><b>With an ${T(k)}</b><span class="chem">${k === opposite ? "Opposite corner" : "Neighbour"}</span><p>${esc(PAIRS[p][k])}</p></div></div>`).join("");
 
   $("#profile").innerHTML = `
   <div class="p-band"><p class="eyebrow">Your full profile</p><h2>${esc(blend[0])}</h2></div>
@@ -368,6 +384,14 @@ function renderProfile(r) {
     <div class="p-card w2"><h4>${ic(p, "♥")}What you need</h4><p>${esc(t.needs)}</p></div>
     <div class="p-card w2"><h4>${ic(p, "◉")}How others see you</h4><p>${esc(t.perception)}</p></div>
     <div class="p-card w2"><h4>${ic(p, "!")}Under pressure</h4><p>${esc(t.pressure)}</p></div>
+  </div>
+
+  <div class="p-band"><p class="eyebrow">Your subtype</p><h2>${t.name}-${r.sub.code}: ${esc(r.sub.name)}</h2></div>
+  <div class="p-grid">
+    <div class="p-card feature w4" style="display:flex;gap:24px;align-items:center"><div style="flex:none">${catAvatar(p, 120)}</div><div><p class="big" style="font-size:clamp(20px,2.3vw,28px)">${esc(r.sub.d)}</p></div></div>
+    <div class="p-card w2"><h4>${ic(p, r.sub.code[0])}${SUBTYPE_AXES.tempo[r.sub.code[0]].name} tempo</h4><p>${esc(SUBTYPE_AXES.tempo[r.sub.code[0]].d)}</p><h4 style="margin-top:18px">${ic(p, r.sub.code[1])}${SUBTYPE_AXES.range[r.sub.code[1]].name} range</h4><p>${esc(SUBTYPE_AXES.range[r.sub.code[1]].d)}</p></div>
+    <div class="p-card"><h4>${ic(p, "+")}Your subtype's edge</h4><p>${esc(r.sub.edge)}</p></div>
+    <div class="p-card"><h4>${ic(l, "!")}Your subtype's trap</h4><p>${esc(r.sub.watch)}</p></div>
   </div>
 
   <div class="p-band"><p class="eyebrow">At work</p><h2>How you work best</h2></div>
@@ -399,16 +423,18 @@ function showResults(a, shared = false) {
   document.body.dataset.hue = p;
   $("#rShared").hidden = !shared;
   $("#rTitle").textContent = t.name;
+  $("#rAvatar").innerHTML = catAvatar(p, 150);
+  $("#rSub").innerHTML = `<span class="code">${t.name.toUpperCase()}-${r.sub.code}</span> ${esc(r.sub.name)}`;
   $("#rAlias").textContent = `the ${t.alias} · ${BLENDS[`${p}-${r.rank[1]}`][0]}`;
   $("#rTagline").textContent = t.tagline;
-  $("#rChips").innerHTML = [r.pattern, `${t.stage} stage`, `${lean(r.x)} → ${r.x >= 0 ? "Deliver" : "Discover"}`, `${lean(r.y)} → ${r.y >= 0 ? "Expand" : "Focus"}`, `Order: ${r.rank.map(T).join(" · ")}`].map((c) => `<span class="chip">${esc(c)}</span>`).join("");
+  $("#rChips").innerHTML = [`${SUBTYPE_AXES.tempo[r.sub.code[0]].name} · ${SUBTYPE_AXES.range[r.sub.code[1]].name}`, r.pattern, `${t.stage} stage`, `${lean(r.x)} → ${r.x >= 0 ? "Deliver" : "Discover"}`, `${lean(r.y)} → ${r.y >= 0 ? "Expand" : "Focus"}`, `Order: ${r.rank.map(T).join(" · ")}`].map((c) => `<span class="chip">${esc(c)}</span>`).join("");
   $("#chQuad").innerHTML = chartQuad(r);
   $("#chRadar").innerHTML = chartRadar(r);
   $("#chDonut").innerHTML = chartDonut(r);
   $("#chSpectrum").innerHTML = chartSpectrum(r);
   $("#chCycle").innerHTML = chartCycle(r);
   $("#chFacets").innerHTML = chartFacets(r);
-  $("#chHeat").innerHTML = chartHeat(r);
+  $("#chSub").innerHTML = chartSub(r);
   $("#statTiles").innerHTML = statTiles(r);
   renderProfile(r);
   $("#btnShare").textContent = shared ? "Share this profile" : "Share my profile";
@@ -442,19 +468,27 @@ async function buildCard(r) {
   ctx.strokeStyle = "#5b3fe0"; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(92, 86, 10, 0, Math.PI * 2); ctx.stroke();
   ctx.fillStyle = "#fff"; ctx.font = `800 34px ${D}`; ctx.fillText("mindprint", 126, 98);
   ctx.font = `600 22px ${B}`; ctx.textAlign = "right"; ctx.globalAlpha = 0.85; ctx.fillText("MY CREATIVE PROFILE", W - 72, 96); ctx.globalAlpha = 1; ctx.textAlign = "left";
+  // cat avatar
+  try {
+    const img = new Image();
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(catAvatar(p, 260));
+    await img.decode();
+    ctx.save(); ctx.shadowColor = "rgba(20,0,60,.35)"; ctx.shadowBlur = 40; ctx.shadowOffsetY = 16;
+    ctx.drawImage(img, W - 56 - 220, 150, 220, 220); ctx.restore();
+  } catch {}
   // title
   ctx.font = `500 30px ${B}`; ctx.globalAlpha = 0.9; ctx.fillText("My mindprint is", 72, 210); ctx.globalAlpha = 1;
   let fs = 220; ctx.font = `800 ${fs}px ${D}`;
-  while (ctx.measureText(t.name).width > W - 144) { fs -= 8; ctx.font = `800 ${fs}px ${D}`; }
+  while (ctx.measureText(t.name).width > W - 144 - 210) { fs -= 8; ctx.font = `800 ${fs}px ${D}`; }
   ctx.fillText(t.name, 64, 210 + fs * 0.86);
   let y = 210 + fs * 0.86 + 58;
-  ctx.font = `600 30px ${B}`; ctx.fillText(`the ${t.alias} · ${BLENDS[`${p}-${r.rank[1]}`][0]}`, 72, y);
+  ctx.font = `600 30px ${B}`; ctx.fillText(`${t.name.toUpperCase()}-${r.sub.code} · ${r.sub.name}`, 72, y);
   y += 58; ctx.font = `500 40px ${D}`;
   wrap(ctx, t.tagline, W - 144).forEach((ln) => { ctx.fillText(ln, 72, y); y += 50; });
   // highlight chips
   y += 24;
   const topF = [...r.facets].sort((p2, q2) => q2.v - p2.v)[0];
-  const chips = [r.pattern, `Signature: ${topF.name}`, `Superpower: ${t.superpowerWord}`];
+  const chips = [`${SUBTYPE_AXES.tempo[r.sub.code[0]].name} · ${SUBTYPE_AXES.range[r.sub.code[1]].name}`, `Signature: ${topF.name}`, `Superpower: ${t.superpowerWord}`];
   ctx.font = `600 24px ${B}`; let chx = 72;
   chips.forEach((c) => {
     const w = ctx.measureText(c).width + 44;
@@ -518,7 +552,7 @@ $("#btnShare").addEventListener("click", async () => {
   $("#shareImg").src = cv.toDataURL("image/png");
   cardBlob = await new Promise((res) => cv.toBlob(res, "image/png"));
   const t = TYPES[result.rank[0]];
-  const text = `I'm ${/^[AEIOU]/.test(t.name) ? "an" : "a"} ${t.name} (${BLENDS[`${result.rank[0]}-${result.rank[1]}`][0]}). "${t.tagline}" What's your creative mind?`;
+  const text = `I'm ${/^[AEIOU]/.test(t.name) ? "an" : "a"} ${t.name}-${result.sub.code}, ${result.sub.name}. "${t.tagline}" What's your creative mind?`;
   const u = encodeURIComponent(shareUrl()), tx = encodeURIComponent(text);
   $("#sX").href = `https://twitter.com/intent/tweet?text=${tx}&url=${u}`;
   $("#sLinkedIn").href = `https://www.linkedin.com/sharing/share-offsite/?url=${u}`;

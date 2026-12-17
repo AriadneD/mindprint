@@ -241,3 +241,44 @@ const PATTERNS = {
   "Three-mind blend": "Three minds sit close together. You're adaptable across most of the creative cycle, and your one quieter mind is the clearest place to borrow strength from others.",
   "Broadly balanced": "All four minds are within a hair of each other. You can flex into almost any role. The risk is that you never claim one, so name which moment you want to own on each project.",
 };
+
+/* ---------- Subtypes ----------
+   Two extra letters on top of the main type:
+   Tempo  — B (Bold): moves while things are still uncertain  |  D (Deliberate): wants things settled first
+            from the "Comfort with ambiguity" trait (items 20, 29, 32, 34), Bold if >= 50
+   Range  — F (Focused): one mind clearly dominates           |  V (Versatile): minds sit close together
+            from the gap between your highest and lowest mind, Focused if >= 8 points
+*/
+const SUBTYPE_AXES = {
+  tempo: { B: { name: "Bold", d: "You're happy to move before every detail is settled. Uncertainty feels like room to play, not a reason to wait." },
+           D: { name: "Deliberate", d: "You like the ground to feel solid before you step. You'd rather settle the details than discover them the hard way." } },
+  range: { F: { name: "Focused", d: "One mind clearly leads. You have a sharp, recognisable style and go deep in your favourite part of the process." },
+           V: { name: "Versatile", d: "Your minds sit close together. You shape-shift across the process and can cover for whoever's missing." } },
+};
+
+const SUBTYPES = {
+  inventor: {
+    BF: { name: "The Firestarter", d: "Pure creative ignition. You throw out bold, unfiltered ideas and love chasing them before anyone has a chance to say \"but\".", edge: "Unmatched speed from blank page to a dozen wild possibilities.", watch: "Leaving a trail of exciting half-started ideas behind you." },
+    BV: { name: "The Wildcard", d: "Imaginative and unpredictable in the best way. You dream big, but you'll also roll up your sleeves and test it the same afternoon.", edge: "You can take an idea surprisingly far on your own.", watch: "Changing direction so often that the team gets whiplash." },
+    DF: { name: "The Daydreamer", d: "A deep, reflective imaginer. Your ideas arrive slowly and fully formed, often in the shower or on a long walk.", edge: "Original concepts with real depth, not just novelty.", watch: "Keeping your best ideas in your head until the moment has passed." },
+    DV: { name: "The Muse", d: "Thoughtful, curious and broad. You inspire others by asking beautiful questions and connecting dots across the whole project.", edge: "Ideas that already fit the bigger picture.", watch: "Being so balanced that people forget how creative you are. Speak up first sometimes." },
+  },
+  architect: {
+    BF: { name: "The Rapid Prototyper", d: "You'd rather build version one today than debate it for a week. You refine by making, testing and remaking.", edge: "Turning ideas into something tangible astonishingly fast.", watch: "Polishing the prototype instead of checking it solves the right problem." },
+    BV: { name: "The Tinkerer", d: "Endlessly hands-on and adaptable. You jump between imagining, fixing and shipping, improving everything you touch.", edge: "You can make almost anything work with what's lying around.", watch: "Spreading your improvements across too many things at once." },
+    DF: { name: "The Perfectionist", d: "A true craftsperson. You stress-test every assumption and won't sign off until it's genuinely excellent.", edge: "Work that holds up under the toughest scrutiny.", watch: "Missing the window because \"almost perfect\" never feels finished." },
+    DV: { name: "The Craftsperson", d: "Patient, thorough and well-rounded. You see the whole system and shape it carefully, piece by piece.", edge: "Solutions that are both well-made and well-fitted to their context.", watch: "Taking on every role so nothing ever feels quite ready to hand over." },
+  },
+  auditor: {
+    BF: { name: "The Detective", d: "Sharp, fast and forensic. You follow the clues quickly and aren't afraid to name the real problem out loud.", edge: "Cutting through noise to the root cause in record time.", watch: "Calling it before all the evidence is actually in." },
+    BV: { name: "The Scout", d: "You run ahead to check the terrain, then report back. Curious, quick and useful at every stage of the process.", edge: "Spotting risks and opportunities before anyone else sees them.", watch: "Jumping from investigation to investigation without closing any." },
+    DF: { name: "The Scholar", d: "Rigorous and deep. You read the fine print, check the sources and build understanding nobody can poke holes in.", edge: "Analysis the whole team can trust completely.", watch: "Researching long after the team needed a good-enough answer." },
+    DV: { name: "The Navigator", d: "Calm and clear-headed across the whole journey. You keep everyone oriented on what's true and where you're really heading.", edge: "Keeping the team on course when things get confusing.", watch: "Being so even-handed that your own strong opinion never gets heard." },
+  },
+  operator: {
+    BF: { name: "The Trailblazer", d: "All forward motion. You launch, learn and iterate while others are still planning the kickoff.", edge: "Getting momentum when everything else is stuck.", watch: "Sprinting so fast that you leave your team, and the details, behind." },
+    BV: { name: "The Fixer", d: "Resourceful and unflappable. Whatever breaks, you'll find a way to get it moving again.", edge: "Calm, practical problem-solving under real-world pressure.", watch: "Becoming everyone's emergency contact and never getting your own work done." },
+    DF: { name: "The Conductor", d: "Organised and precise. You build the plan, set the milestones and make sure every instrument comes in on cue.", edge: "Reliable delivery, on time, every time.", watch: "Holding so tightly to the plan that you miss a better route." },
+    DV: { name: "The Anchor", d: "Steady and dependable across the board. You bring structure and calm to whatever the team needs next.", edge: "Being the person everyone trusts to make it actually happen.", watch: "Quietly carrying more than your share without asking for help." },
+  },
+};
