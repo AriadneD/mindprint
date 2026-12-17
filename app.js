@@ -604,7 +604,6 @@ $("#emblem").innerHTML = compassEmblem();
 $("#watermark").innerHTML = catSilhouette();
 $("#artYou").innerHTML = sceneYou();
 $("#artTeam").innerHTML = sceneTeam();
-$("#artRoad").innerHTML = sceneRoad();
 const param = new URLSearchParams(location.search).get("r");
 if (param && /^[1-5]{36}$/.test(param)) {
   const a = param.split("").map(Number);
