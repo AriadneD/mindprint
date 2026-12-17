@@ -15,7 +15,7 @@ The free profile runs in the browser. The full report text lives in `api/_premiu
 Environment variables (Vercel → Project → Settings → Environment Variables):
 
 - `STRIPE_SECRET_KEY`: Stripe secret key (`sk_test_…` to test, `sk_live_…` to take real payments). Payments show "Coming soon" until this is set.
-- `ADMIN_PASSWORD`: password for `/admin` (works with payments off too).
+- `ADMIN_PASSWORD`: password for `/admin`. The admin portal is currently hidden: `.vercelignore` keeps it out of deploys. Remove those lines to bring it back.
 - `PAYWALL`: set to `on` to require payment for the full report.
 - `SITE_URL` (optional): e.g. `https://mindprint.com`, used for Stripe return links.
 

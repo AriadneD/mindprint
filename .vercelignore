@@ -1,0 +1,4 @@
+# Hidden for now: admin portal (kept in the repo, not deployed). Delete these lines to bring it back.
+admin.html
+api/admin-login.js
+api/admin-sales.js
