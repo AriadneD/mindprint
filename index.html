@@ -19,7 +19,7 @@
 <div class="bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span><span class="grain"></span></div>
 
 <header class="topbar">
-  <a class="brand" href="#" data-go="landing"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#fff"/><path d="M8.5 29C8.5 20.5 9.2 14.5 10.6 7.5l6.4 5.4a12.5 12.5 0 0 1 6 0l6.4-5.4c1.4 7 2.1 13 2.1 21.5 0 4.2-4.8 5.8-11.5 5.8S8.5 33.2 8.5 29z" fill="#1E4FA3"/><g fill="#F2C14E"><ellipse cx="14.4" cy="20.6" rx="1.8" ry="2.2" transform="rotate(-20 14.4 20.6)"/><ellipse cx="18" cy="17.6" rx="1.8" ry="2.3"/><ellipse cx="22" cy="17.6" rx="1.8" ry="2.3"/><ellipse cx="25.6" cy="20.6" rx="1.8" ry="2.2" transform="rotate(20 25.6 20.6)"/><path d="M14.3 27.4c-1.5-3.3 1-6.1 3.6-5.4.8-1 3.4-1 4.2 0 2.6-.7 5.1 2.1 3.6 5.4-1 2.3-3.4 3.3-5.7 3.3s-4.7-1-5.7-3.3z"/></g><path d="M20 22.2v8.3M16.6 24.6q1.6 1.1 0 2.6M23.4 24.6q-1.6 1.1 0 2.6M18 28.6q1-.8 2 0M20 28.6q1-.8 2 0" fill="none" stroke="#1E4FA3" stroke-width=".9" stroke-linecap="round"/></svg>mindprint</a>
+  <a class="brand notranslate" translate="no" href="#" data-go="landing"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#fff"/><path d="M8.5 29C8.5 20.5 9.2 14.5 10.6 7.5l6.4 5.4a12.5 12.5 0 0 1 6 0l6.4-5.4c1.4 7 2.1 13 2.1 21.5 0 4.2-4.8 5.8-11.5 5.8S8.5 33.2 8.5 29z" fill="#1E4FA3"/><g fill="#F2C14E"><ellipse cx="14.4" cy="20.6" rx="1.8" ry="2.2" transform="rotate(-20 14.4 20.6)"/><ellipse cx="18" cy="17.6" rx="1.8" ry="2.3"/><ellipse cx="22" cy="17.6" rx="1.8" ry="2.3"/><ellipse cx="25.6" cy="20.6" rx="1.8" ry="2.2" transform="rotate(20 25.6 20.6)"/><path d="M14.3 27.4c-1.5-3.3 1-6.1 3.6-5.4.8-1 3.4-1 4.2 0 2.6-.7 5.1 2.1 3.6 5.4-1 2.3-3.4 3.3-5.7 3.3s-4.7-1-5.7-3.3z"/></g><path d="M20 22.2v8.3M16.6 24.6q1.6 1.1 0 2.6M23.4 24.6q-1.6 1.1 0 2.6M18 28.6q1-.8 2 0M20 28.6q1-.8 2 0" fill="none" stroke="#1E4FA3" stroke-width=".9" stroke-linecap="round"/></svg>mindprint</a>
   <nav class="topnav">
     <button class="pill ghost" data-go="types">The four minds</button>
     <button class="pill solid" data-go="quiz">Take the quiz</button>
@@ -151,6 +151,27 @@
 </main>
 
 <!-- ============ RESULTS ============ -->
+<main id="about" class="view">
+  <div class="about-shell">
+    <div class="about-card">
+      <p class="eyebrow">Almost there</p>
+      <h2>A few optional questions</h2>
+      <p class="about-sub">These help our research on how creative styles vary between people. All optional and anonymous. Nothing here is saved unless you tick the box at the bottom.</p>
+      <fieldset class="about-q"><legend>Age</legend><div class="chips-pick" data-k="age"></div></fieldset>
+      <fieldset class="about-q"><legend>Gender</legend><div class="chips-pick" data-k="gender"></div></fieldset>
+      <fieldset class="about-q"><legend>Myers-Briggs type, if you know it</legend>
+        <select id="abMbti"><option value="">Choose…</option></select>
+      </fieldset>
+      <label class="rs-check about-consent"><input type="checkbox" id="abConsent" /><span>Let my anonymous answers help our research. I'm 18 or older and agree that my quiz answers and the optional answers above may be used to improve Mindprint and may appear in combined form in research publications. No name, email or IP address is stored. <a href="/privacy" target="_blank">Privacy Policy</a></span></label>
+      <p class="about-note" id="abNote" hidden>Thanks! Research sharing is for people 18 and older, so we won't save anything. You can still see your results.</p>
+      <div class="about-actions">
+        <button class="pill brand xl" id="abGo" type="button">See my results →</button>
+        <button class="link" id="abSkip" type="button">Skip</button>
+      </div>
+    </div>
+  </div>
+</main>
+
 <main id="results" class="view">
   <section class="r-hero">
     <p class="r-shared" id="rShared" hidden>You're viewing someone's shared Mindprint. <button class="link light" data-go="quiz">Take the quiz yourself →</button></p>
@@ -240,5 +261,6 @@
 <script src="data.js"></script>
 <script src="avatars.js"></script>
 <script src="app.js"></script>
+<script src="/lang.js"></script>
 </body>
 </html>

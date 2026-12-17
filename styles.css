@@ -359,3 +359,33 @@ article.card.locked .chart{filter:blur(7px) saturate(.6);opacity:.55;pointer-eve
 .rs-check a{color:#1E4FA3}
 .research .pill:disabled{opacity:.45;cursor:not-allowed}
 @media (max-width:640px){.research{flex-direction:column}}
+
+/* ---------- optional about-you step ---------- */
+.about-shell{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:100px 20px 40px}
+.about-card{width:min(720px,100%);background:#fff;color:#131C2E;border-radius:28px;padding:clamp(26px,4vw,44px);border-top:4px solid var(--gold);box-shadow:0 40px 80px rgba(5,20,55,.3)}
+.about-card .eyebrow{color:#7A5A0C}
+.about-card h2{font-family:var(--display);font-weight:800;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.03em;margin:4px 0 8px}
+.about-sub{font-size:15px;line-height:1.6;color:#33405A;margin-bottom:8px}
+.about-q{border:0;padding:0;margin:20px 0 0}
+.about-q legend{font-weight:700;font-size:14px;margin-bottom:10px;color:#131C2E}
+.chips-pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick{font:inherit;font-size:14px;padding:8px 14px;border-radius:999px;border:1.5px solid #D5DBE7;background:#fff;color:#33405A;cursor:pointer}
+.pick:hover{border-color:#1E4FA3}
+.pick[aria-pressed="true"]{background:#1E4FA3;border-color:#1E4FA3;color:#fff}
+#abMbti{font:inherit;font-size:15px;padding:10px 14px;border-radius:12px;border:1.5px solid #D5DBE7;min-width:220px;background:#fff;color:#131C2E}
+.about-consent{margin-top:26px;padding:16px;background:#F4F6FB;border-radius:14px}
+.about-consent input:disabled+span{opacity:.5}
+.about-note{font-size:13.5px;color:#7A5A0C;margin-top:10px}
+.about-actions{display:flex;align-items:center;gap:18px;margin-top:22px}
+.about-actions .link{color:#5B6680;font-weight:600}
+
+/* ---------- language switcher ---------- */
+.lang{position:relative}
+.lang-btn{position:relative;display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 12px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);color:#fff;font-weight:600;font-size:13px;cursor:pointer}
+.lang-btn:hover{border-color:var(--gold)}
+.lang-btn select{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:16px}
+.lang-btn select option{color:#131C2E}
+/* hide Google Translate's own bar and tooltips */
+iframe.skiptranslate,.goog-te-banner-frame,#goog-gt-tt,.goog-te-balloon-frame,.VIpgJd-ZVi9od-ORHb-OEVmcd,.VIpgJd-ZVi9od-aZ2wEe-wOHMyf{display:none!important}
+body{top:0!important}
+font[style]{background:none!important;box-shadow:none!important}

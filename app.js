@@ -105,10 +105,52 @@ document.addEventListener("keydown", (e) => {
 });
 function save() { try { localStorage.setItem(KEY, JSON.stringify(answers)); } catch {} }
 function load() { try { const a = JSON.parse(localStorage.getItem(KEY)); return Array.isArray(a) && a.length === N ? a : null; } catch { return null; } }
-function finish() {
-  history.replaceState(null, "", `${location.pathname}?r=${answers.join("")}`);
+async function finish() {
+  const rc = answers.join("");
+  history.replaceState(null, "", `${location.pathname}?r=${rc}`);
+  const st = await siteStatus();
+  if (st.ok && st.body.research && !seen(SHARED_KEY, rc)) return showAbout();
   showResults(answers);
 }
+
+/* ---------------- optional "about you" step (research) ---------------- */
+const ABOUT = {
+  age: [["under18", "Under 18"], ["18-24", "18–24"], ["25-34", "25–34"], ["35-44", "35–44"], ["45-54", "45–54"], ["55-64", "55–64"], ["65+", "65+"], ["na", "Prefer not to say"]],
+  gender: [["woman", "Woman"], ["man", "Man"], ["nonbinary", "Non-binary"], ["other", "Another identity"], ["na", "Prefer not to say"]],
+};
+const MBTI_TYPES = ["INTJ", "INTP", "ENTJ", "ENTP", "INFJ", "INFP", "ENFJ", "ENFP", "ISTJ", "ISFJ", "ESTJ", "ESFJ", "ISTP", "ISFP", "ESTP", "ESFP"];
+let demo = {};
+function showAbout() {
+  demo = {};
+  $$(".chips-pick").forEach((box) => {
+    const k = box.dataset.k;
+    box.innerHTML = ABOUT[k].map(([v, lab]) => `<button type="button" class="pick" data-v="${v}" aria-pressed="false">${lab}</button>`).join("");
+  });
+  $("#abMbti").innerHTML = `<option value="">Choose…</option>${MBTI_TYPES.map((t) => `<option>${t}</option>`).join("")}<option value="unknown">I don't know mine</option><option value="na">Prefer not to say</option>`;
+  $("#abConsent").checked = false; $("#abConsent").disabled = false; $("#abNote").hidden = true;
+  show("about");
+}
+$$(".chips-pick").forEach((box) => box.addEventListener("click", (e) => {
+  const b = e.target.closest(".pick"); if (!b) return;
+  const k = box.dataset.k, on = demo[k] !== b.dataset.v;
+  demo[k] = on ? b.dataset.v : undefined;
+  box.querySelectorAll(".pick").forEach((x) => x.setAttribute("aria-pressed", String(on && x === b)));
+  if (k === "age") {
+    const minor = demo.age === "under18";
+    $("#abConsent").disabled = minor; if (minor) $("#abConsent").checked = false;
+    $("#abNote").hidden = !minor;
+  }
+}));
+$("#abSkip").addEventListener("click", () => showResults(answers));
+$("#abGo").addEventListener("click", async () => {
+  const rc = answers.join("");
+  if ($("#abConsent").checked && demo.age !== "under18") {
+    const body = { r: rc, consent: true, demo: { ...demo, mbti: $("#abMbti").value || undefined, lang: (window.currentLang ? currentLang() : "en") } };
+    api("/api/contribute", { method: "POST", body: JSON.stringify(body) }).then((res) => { if (res.ok) { mark(SHARED_KEY, rc); const box = $("#research"); if (box) box.innerHTML = `<div class="research done"><b>Thank you!</b> Your anonymous answers are part of our research.</div>`; } });
+    mark(SHARED_KEY, rc);
+  }
+  showResults(answers);
+});
 
 /* ---------------- scoring ---------------- */
 function score(a) {
@@ -386,7 +428,7 @@ async function trackAndOffer(r) {
   cb.addEventListener("change", () => (btn.disabled = !cb.checked));
   btn.addEventListener("click", async () => {
     btn.disabled = true; btn.textContent = "Sharing…";
-    const res = await api("/api/contribute", { method: "POST", body: JSON.stringify({ r: rc, consent: true }) });
+    const res = await api("/api/contribute", { method: "POST", body: JSON.stringify({ r: rc, consent: true, demo: { lang: (window.currentLang ? currentLang() : "en") } }) });
     if (res.ok) { mark(SHARED_KEY, rc); box.innerHTML = `<div class="research done"><b>Thank you!</b> Your anonymous answers are now part of our research.</div>`; }
     else { btn.disabled = false; btn.textContent = "Share my anonymous answers"; toast(res.body.error || "Couldn't share right now."); }
   });
