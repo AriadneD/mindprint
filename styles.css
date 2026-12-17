@@ -347,3 +347,15 @@ article.card.locked .chart{filter:blur(7px) saturate(.6);opacity:.55;pointer-eve
 @media (max-width:760px){.paywall{min-height:0}}
 #dash{display:grid;gap:22px}
 #dash[hidden]{display:none}
+
+/* ---------- research opt-in ---------- */
+.research{display:flex;gap:20px;align-items:flex-start;margin-top:36px;background:#fff;color:#131C2E;border-radius:var(--r);padding:26px 28px;border-top:3px solid var(--gold)}
+.research.done{display:block;text-align:center;color:#33405A;font-size:15px}
+.rs-icon{flex:none;width:64px}
+.rs-body h4{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.02em;margin-bottom:6px}
+.rs-body p{font-size:14.5px;line-height:1.6;color:#33405A}
+.rs-check{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.55;color:#33405A;margin:14px 0 16px;cursor:pointer}
+.rs-check input{margin-top:4px;width:16px;height:16px;flex:none;accent-color:#1E4FA3}
+.rs-check a{color:#1E4FA3}
+.research .pill:disabled{opacity:.45;cursor:not-allowed}
+@media (max-width:640px){.research{flex-direction:column}}

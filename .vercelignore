@@ -2,3 +2,4 @@
 admin.html
 api/admin-login.js
 api/admin-sales.js
+api/admin-stats.js

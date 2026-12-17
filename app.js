@@ -360,6 +360,38 @@ function statTiles(r) {
   return tiles.map(([k, v, dsc]) => `<div class="stat"><div class="s-k">${k}</div><div class="s-v">${esc(v)}</div><div class="s-d">${esc(dsc)}</div></div>`).join("");
 }
 
+/* ---------------- anonymous stats + opt-in research ---------------- */
+const TRACK_KEY = "mindprint.tracked.v1", SHARED_KEY = "mindprint.research.v1";
+const seen = (key, rc) => !!getJSON(key)[rc];
+function mark(key, rc) { const m = getJSON(key); m[rc] = 1; try { localStorage.setItem(key, JSON.stringify(m)); } catch {} }
+
+async function trackAndOffer(r) {
+  const rc = r.a.join(""), st = await siteStatus();
+  if (!st.ok || !st.body.research) return;
+  if (!seen(TRACK_KEY, rc)) { mark(TRACK_KEY, rc); api("/api/track", { method: "POST", body: JSON.stringify({ r: rc }) }); }
+  const box = $("#research");
+  if (!box) return;
+  if (seen(SHARED_KEY, rc)) { box.innerHTML = `<div class="research done"><b>Thanks for helping our research.</b> Your anonymous answers are included.</div>`; return; }
+  box.innerHTML = `
+  <div class="research">
+    <div class="rs-icon">${catAvatar("mascot", 64)}</div>
+    <div class="rs-body">
+      <h4>Help us improve Mindprint</h4>
+      <p>Share your answers anonymously to help the co-designers' independent research on creative thinking. We store only your 36 answers, your result and the date. No name, email or IP address, and nothing that links them back to you.</p>
+      <label class="rs-check"><input type="checkbox" id="rsConsent" /><span>I'm 18 or older and agree that my anonymous answers may be used to improve Mindprint and may appear in combined form in research publications. <a href="/privacy">Privacy Policy</a></span></label>
+      <button class="pill brand" id="rsShare" type="button" disabled>Share my anonymous answers</button>
+    </div>
+  </div>`;
+  const cb = $("#rsConsent"), btn = $("#rsShare");
+  cb.addEventListener("change", () => (btn.disabled = !cb.checked));
+  btn.addEventListener("click", async () => {
+    btn.disabled = true; btn.textContent = "Sharing…";
+    const res = await api("/api/contribute", { method: "POST", body: JSON.stringify({ r: rc, consent: true }) });
+    if (res.ok) { mark(SHARED_KEY, rc); box.innerHTML = `<div class="research done"><b>Thank you!</b> Your anonymous answers are now part of our research.</div>`; }
+    else { btn.disabled = false; btn.textContent = "Share my anonymous answers"; toast(res.body.error || "Couldn't share right now."); }
+  });
+}
+
 /* ---------------- profile ---------------- */
 /* ---------------- paid report: unlock state ---------------- */
 const UNLOCK_KEY = "mindprint.unlocks.v1", ADMIN_KEY = "mindprint.admin.v1";
@@ -368,6 +400,8 @@ const unlockFor = (rc) => getJSON(UNLOCK_KEY)[rc] || null;
 function rememberUnlock(rc, k) { const m = getJSON(UNLOCK_KEY); m[rc] = k; try { localStorage.setItem(UNLOCK_KEY, JSON.stringify(m)); } catch {} }
 function adminToken() { try { return localStorage.getItem(ADMIN_KEY) || ""; } catch { return ""; } }
 let premium = null; // server report for the current result, once unlocked
+let statusP = null;
+const siteStatus = () => (statusP ||= api("/api/status"));
 
 async function api(path, opts = {}) {
   const res = await fetch(path, { ...opts, headers: { "Content-Type": "application/json", ...(adminToken() ? { "x-admin-token": adminToken() } : {}), ...(opts.headers || {}) } });
@@ -390,7 +424,7 @@ async function loadPremium(r) {
   if (urlK && !unlockFor(rc)) rememberUnlock(rc, urlK);
   const k = unlockFor(rc);
   if (sid || q.get("canceled")) history.replaceState(null, "", `?r=${rc}${k ? `&k=${k}` : ""}`);
-  const st = await api("/api/status");
+  const st = await siteStatus();
   const free = st.ok && st.body.free;
   if (!free && !k && !adminToken()) return renderPaywall(r, st.ok && st.body.payments ? "" : "soon");
   const rep = await api(`/api/report?r=${rc}${k ? `&k=${encodeURIComponent(k)}` : ""}`);
@@ -427,7 +461,8 @@ function renderProfile(r) {
     <div class="p-card feature w4" style="display:flex;gap:24px;align-items:center"><div style="flex:none">${catAvatar(p, 120)}</div><div><p class="big" style="font-size:clamp(20px,2.3vw,28px)">${esc(r.sub.d)}</p></div></div>
     <div class="p-card w2"><h4>${ic(p, r.sub.code[0])}${SUBTYPE_AXES.tempo[r.sub.code[0]].name} tempo</h4><p>${esc(SUBTYPE_AXES.tempo[r.sub.code[0]].d)}</p><h4 style="margin-top:18px">${ic(p, r.sub.code[1])}${SUBTYPE_AXES.range[r.sub.code[1]].name} range</h4><p>${esc(SUBTYPE_AXES.range[r.sub.code[1]].d)}</p></div>
   </div>
-  <div id="premium"></div>`;
+  <div id="premium"></div>
+  <div id="research"></div>`;
 }
 
 function lockCharts(on) {
@@ -527,6 +562,7 @@ function showResults(a, shared = false) {
   renderProfile(r);
   lockCharts(false);
   loadPremium(r);
+  if (!shared) trackAndOffer(r);
   $("#btnShare").textContent = shared ? "Share this profile" : "Share my profile";
 }
 $("#btnRetake").addEventListener("click", () => { answers = new Array(N).fill(null); save(); startQuiz(); });
