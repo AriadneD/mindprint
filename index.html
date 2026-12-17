@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mindprint — What kind of creative mind are you?</title>
+<meta name="description" content="A 36-question quiz that maps how you solve problems: Inventor, Architect, Auditor or Operator. Get a detailed profile for work and life." />
+<meta property="og:title" content="Mindprint — What kind of creative mind are you?" />
+<meta property="og:description" content="Inventor, Architect, Auditor or Operator? Take the 6-minute quiz and get your full creative profile." />
+<meta name="theme-color" content="#4b3fe0" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%233b4fe0'/><stop offset='.55' stop-color='%238b3fd9'/><stop offset='1' stop-color='%23f26419'/></linearGradient></defs><rect width='64' height='64' rx='18' fill='url(%23g)'/><circle cx='32' cy='32' r='12' fill='none' stroke='white' stroke-width='5'/><circle cx='32' cy='32' r='3.5' fill='white'/></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span><span class="grain"></span></div>
+
+<header class="topbar">
+  <a class="brand" href="#" data-go="landing"><span class="brand-mark"></span>mindprint</a>
+  <nav class="topnav">
+    <button class="pill ghost" data-go="types">The four minds</button>
+    <button class="pill solid" data-go="quiz">Take the quiz</button>
+  </nav>
+</header>
+
+<!-- ============ LANDING ============ -->
+<main id="landing" class="view active">
+  <section class="hero">
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track"><span>FIND YOUR MINDPRINT&nbsp;•&nbsp;</span><span>FIND YOUR MINDPRINT&nbsp;•&nbsp;</span><span>FIND YOUR MINDPRINT&nbsp;•&nbsp;</span><span>FIND YOUR MINDPRINT&nbsp;•&nbsp;</span></div>
+    </div>
+    <div class="card3d-wrap" id="tilt">
+      <div class="card3d">
+        <div class="card3d-tab"></div>
+        <div class="card3d-face">
+          <div class="card3d-top">CREATIVE ID</div>
+          <div class="card3d-emblem">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="54" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-dasharray="3 5"/>
+              <circle cx="60" cy="60" r="42" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="2"/>
+              <path d="M60 22 v76 M22 60 h76" stroke="rgba(255,255,255,.7)" stroke-width="2"/>
+              <circle cx="44" cy="44" r="7" fill="#f26419"/><circle cx="76" cy="44" r="7" fill="#c9a6ff"/>
+              <circle cx="44" cy="76" r="7" fill="#9db4ff"/><circle cx="76" cy="76" r="7" fill="#62e0b3"/>
+              <circle cx="66" cy="52" r="5" fill="#fff"/>
+            </svg>
+          </div>
+          <div class="card3d-lines"><span></span><span></span><span class="short"></span></div>
+          <div class="card3d-foot"><span class="brand-mark sm"></span> MINDPRINT</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-copy">
+      <p class="hero-q">What does your creative mind look like?</p>
+      <p class="hero-sub">36 quick statements · 6 minutes · a full profile for work &amp; life</p>
+      <button class="pill solid xl" data-go="quiz">Start the quiz →</button>
+    </div>
+  </section>
+
+  <section class="types-section" id="types">
+    <h2 class="display-md">Four minds. <span class="muted">One creative cycle.</span></h2>
+    <p class="lede">Every problem moves through four moments: understanding it, imagining options, shaping a solution, and making it happen. Most of us have a favourite moment. Which is yours?</p>
+    <div class="type-grid" id="typeGrid"></div>
+    <div class="center"><button class="pill solid xl" data-go="quiz">Find out where you land →</button></div>
+  </section>
+
+  <footer class="foot">
+    <p>Mindprint is an educational self-reflection tool. It describes preferences, not abilities, and is not a validated psychometric instrument. Inspired by classroom creative-problem-solving frameworks.</p>
+  </footer>
+</main>
+
+<!-- ============ QUIZ ============ -->
+<main id="quiz" class="view">
+  <div class="quiz-shell">
+    <div class="quiz-progress"><div class="quiz-bar" id="qBar"></div></div>
+    <div class="quiz-meta"><button class="link" id="qBack">← Back</button><span id="qCount">1 / 36</span></div>
+    <div class="quiz-stage">
+      <p class="quiz-kicker" id="qKicker">How true is this for you?</p>
+      <h2 class="quiz-q" id="qText"></h2>
+      <div class="scale" id="qScale" role="radiogroup" aria-label="Your rating"></div>
+      <p class="quiz-hint">Tip: use keys <kbd>1</kbd>–<kbd>5</kbd>. Go with your first instinct; there are no right answers.</p>
+    </div>
+  </div>
+</main>
+
+<!-- ============ RESULTS ============ -->
+<main id="results" class="view">
+  <section class="r-hero">
+    <p class="r-shared" id="rShared" hidden>You're viewing someone's shared Mindprint. <button class="link light" data-go="quiz">Take the quiz yourself →</button></p>
+    <p class="r-kicker">Your mindprint is</p>
+    <h1 class="r-title" id="rTitle"></h1>
+    <p class="r-alias" id="rAlias"></p>
+    <p class="r-tagline" id="rTagline"></p>
+    <div class="r-chips" id="rChips"></div>
+    <div class="r-actions">
+      <button class="pill solid" id="btnShare">Share my profile</button>
+      <button class="pill ghost light" id="btnRetake">Retake quiz</button>
+    </div>
+  </section>
+
+  <section class="dash">
+    <div class="dash-grid">
+      <article class="card span-2">
+        <header><h3>Creative compass</h3><p>Where you sit between discovering and delivering, and between focusing and expanding.</p></header>
+        <div class="chart" id="chQuad"></div>
+      </article>
+      <article class="card">
+        <header><h3>Your four scores</h3><p>Each mind is scored from 9 to 45.</p></header>
+        <div class="chart" id="chRadar"></div>
+      </article>
+      <article class="card">
+        <header><h3>Energy split</h3><p>How your creative energy divides across the four minds.</p></header>
+        <div class="chart" id="chDonut"></div>
+      </article>
+      <article class="card span-2">
+        <header><h3>Thinking spectrums</h3><p>Three tensions every creative mind balances. The dot shows your lean.</p></header>
+        <div class="chart" id="chSpectrum"></div>
+      </article>
+      <article class="card span-2">
+        <header><h3>Your energy across the creative cycle</h3><p>Average agreement at each stage of solving a problem (1 to 5).</p></header>
+        <div class="chart" id="chCycle"></div>
+      </article>
+      <article class="card span-2">
+        <header><h3>Nine creative traits</h3><p>Finer-grained traits drawn from your answers, scored 0 to 100.</p></header>
+        <div class="chart" id="chFacets"></div>
+      </article>
+      <article class="card span-2">
+        <header><h3>Answer fingerprint</h3><p>Every response, grouped by mind. Darker means stronger agreement (after reverse-scored items are flipped).</p></header>
+        <div class="chart" id="chHeat"></div>
+      </article>
+      <article class="card stats span-2" id="statTiles"></article>
+    </div>
+
+    <div class="profile" id="profile"></div>
+  </section>
+
+  <footer class="foot light">
+    <p>Your results describe preferences, not fixed traits or skills. Mindprint is an original educational instrument, not a validated diagnostic or a measure of ability.</p>
+  </footer>
+</main>
+
+<!-- ============ SHARE MODAL ============ -->
+<div class="modal" id="shareModal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <button class="modal-x" data-close aria-label="Close">×</button>
+    <h3 id="shareTitle">Share your Mindprint</h3>
+    <div class="share-preview"><img id="shareImg" alt="Your Mindprint profile card" /></div>
+    <div class="share-row">
+      <button class="pill solid" id="sNative">Share image…</button>
+      <button class="pill dark" id="sDownload">Download PNG</button>
+      <button class="pill dark" id="sCopy">Copy image</button>
+      <button class="pill dark" id="sLink">Copy link</button>
+    </div>
+    <div class="share-socials">
+      <a id="sX" target="_blank" rel="noopener">X</a>
+      <a id="sLinkedIn" target="_blank" rel="noopener">LinkedIn</a>
+      <a id="sFacebook" target="_blank" rel="noopener">Facebook</a>
+      <a id="sWhatsApp" target="_blank" rel="noopener">WhatsApp</a>
+      <a id="sThreads" target="_blank" rel="noopener">Threads</a>
+      <a id="sReddit" target="_blank" rel="noopener">Reddit</a>
+    </div>
+    <p class="share-note" id="shareNote">On phones, "Share image…" sends the PNG straight to Instagram, TikTok, Messages and more. On desktop, download the PNG and attach it to your post.</p>
+  </div>
+</div>
+
+<div class="tip" id="tip" role="tooltip"></div>
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
